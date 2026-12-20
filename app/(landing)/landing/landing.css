@@ -1,0 +1,186 @@
+/*
+ * Landing page motion. Everything here is an enhancement: with JavaScript off,
+ * or with prefers-reduced-motion, the page is fully visible and static.
+ * Transform and opacity only.
+ */
+
+html:has(.lp-root) {
+  scroll-behavior: smooth;
+}
+
+.lp-root {
+  --lp-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Staged entrance on load (CSS only) */
+@keyframes lp-rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.lp-rise {
+  animation: lp-rise 0.95s var(--lp-ease) both;
+  animation-delay: calc(var(--i, 0) * 90ms + 60ms);
+}
+
+/* Scroll reveal: elements get .lp-hide from script only when they start below the fold */
+[data-reveal] {
+  transition:
+    opacity 0.9s var(--lp-ease),
+    transform 0.9s var(--lp-ease);
+  transition-delay: calc(var(--d, 0) * 80ms);
+}
+
+[data-reveal].lp-hide {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+/* Hero screenshot: starts tilted back, flattens as the page scrolls (--p goes 0 to 1) */
+.lp-hero-shot {
+  --p: 1;
+  transform-origin: 50% 0;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lp-hero-shot {
+    --p: 0;
+    transform: perspective(1800px) rotateX(calc((1 - var(--p)) * 9deg)) scale(calc(0.94 + var(--p) * 0.06));
+  }
+}
+
+/* Frames and hover effects */
+.lp-frame {
+  transition:
+    transform 0.6s var(--lp-ease),
+    box-shadow 0.6s var(--lp-ease),
+    border-color 0.3s ease;
+}
+
+.lp-frame:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 40px 70px -36px rgba(15, 18, 16, 0.5);
+}
+
+.dark .lp-frame:hover {
+  box-shadow: 0 40px 70px -30px rgba(0, 0, 0, 0.85);
+}
+
+.lp-frame .lp-frame-img {
+  transition: transform 0.9s var(--lp-ease);
+}
+
+.lp-frame:hover .lp-frame-img {
+  transform: scale(1.015);
+}
+
+.lp-card {
+  transition:
+    transform 0.5s var(--lp-ease),
+    border-color 0.3s ease,
+    box-shadow 0.5s var(--lp-ease);
+}
+
+.lp-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--muted-foreground);
+  box-shadow: 0 28px 50px -34px rgba(15, 18, 16, 0.45);
+}
+
+.dark .lp-card:hover {
+  box-shadow: 0 28px 50px -28px rgba(0, 0, 0, 0.8);
+}
+
+.lp-card .lp-icon {
+  transition: transform 0.5s var(--lp-ease), background-color 0.3s ease;
+}
+
+.lp-card:hover .lp-icon {
+  transform: rotate(-6deg) scale(1.08);
+}
+
+.lp-arrow {
+  transition: transform 0.35s var(--lp-ease);
+}
+
+a:hover > .lp-arrow,
+a:focus-visible > .lp-arrow {
+  transform: translateX(3px);
+}
+
+a:hover > .lp-arrow-up,
+a:focus-visible > .lp-arrow-up {
+  transform: translate(2px, -2px);
+}
+
+.lp-row {
+  transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.lp-row:hover {
+  border-color: var(--muted-foreground);
+}
+
+/* Header: transparent over the hero, then a surface with a hairline (functional blur) */
+.lp-header {
+  transition: background-color 0.3s ease, border-color 0.3s ease, backdrop-filter 0.3s ease;
+  border-bottom: 1px solid transparent;
+}
+
+.lp-header[data-scrolled="true"] {
+  background-color: color-mix(in srgb, var(--background) 82%, transparent);
+  border-bottom-color: var(--border);
+  backdrop-filter: blur(14px) saturate(1.2);
+}
+
+/* Faint line grid behind the hero, fading out toward the edges */
+.lp-grid {
+  background-image:
+    linear-gradient(to right, var(--border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 30%, transparent 75%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.lp-root) {
+    scroll-behavior: auto;
+  }
+
+  .lp-rise {
+    animation: none;
+  }
+
+  [data-reveal],
+  .lp-frame,
+  .lp-frame .lp-frame-img,
+  .lp-card,
+  .lp-card .lp-icon,
+  .lp-arrow,
+  .lp-row,
+  .lp-header {
+    transition: none;
+  }
+
+  [data-reveal].lp-hide {
+    opacity: 1;
+    transform: none;
+  }
+
+  .lp-frame:hover,
+  .lp-frame:hover .lp-frame-img,
+  .lp-card:hover,
+  .lp-card:hover .lp-icon,
+  a:hover > .lp-arrow,
+  a:hover > .lp-arrow-up {
+    transform: none;
+  }
+}

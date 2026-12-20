@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 
-const publicRoutes = ['/sign-in', '/sign-up'];
+const publicRoutes = ['/sign-in', '/sign-up', '/landing'];
 const excludedPaths = [
   '/_next/',       // Next.js static files & HMR
   '/favicon.ico',
@@ -54,6 +54,13 @@ export async function middleware(request: NextRequest) {
   // Optional: only log for real page requests
 
   if (session.status === 401) {
+    // Signed-out visitors see the landing page at '/' (rewrite: the URL stays '/').
+    if (pathname === '/') {
+      const landingUrl = request.nextUrl.clone();
+      landingUrl.pathname = '/landing';
+      return NextResponse.rewrite(landingUrl);
+    }
+
     const url = request.nextUrl.clone();
     url.pathname = '/sign-in';
     url.search = `?next=${pathname}`;
