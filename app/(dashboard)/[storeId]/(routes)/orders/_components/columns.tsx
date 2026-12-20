@@ -11,6 +11,7 @@ export type OrderColumn = {
   isPaid: boolean;
   products: string;
   totalPrice: string;
+  total: number;
   createdAt: string;
 }
 

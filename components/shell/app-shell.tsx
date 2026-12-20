@@ -23,7 +23,7 @@ export const AppShell = ({ stores, storeId, children }: AppShellProps) => {
       </a>
       <Rail storeId={storeId} />
       <div className="min-[980px]:ml-[72px]">
-        <div className="mx-auto max-w-[1320px] px-[clamp(20px,4vw,56px)] pb-20 min-[980px]:mx-0">
+        <div className="mx-auto max-w-[1680px] px-[clamp(20px,4vw,56px)] pb-20">
           <TopBar stores={stores} storeId={storeId} />
           <main id="main" tabIndex={-1} className="outline-none">
             {children}

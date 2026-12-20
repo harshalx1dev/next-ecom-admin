@@ -8,6 +8,7 @@ import useRouter from "@/hooks/use-router";
 import { ProductColumn, columns } from "./columns";
 import { DataTable } from "@/components/ui/data-table";
 import { ApiList } from "@/components/ui/api-list";
+import { BarRow, PageWithAside, ShortcutLink, SideCard, StatRow } from "@/components/ui/side-panel";
 
 export const ProductClient = ({
   products,
@@ -21,8 +22,48 @@ export const ProductClient = ({
 
   const addNew = () => router.push(`/${params.storeId}/products/new`);
 
-  return (
+  const archived = products.filter((p) => p.isArchived).length;
+  const featured = products.filter((p) => p.isFeatured).length;
+  const byCategory = Object.entries(
+    products.reduce<Record<string, number>>((acc, p) => {
+      acc[p.category] = (acc[p.category] ?? 0) + 1;
+      return acc;
+    }, {})
+  ).sort((a, b) => b[1] - a[1]);
+  const maxCount = byCategory[0]?.[1] ?? 0;
+  const base = `/${params.storeId}`;
+
+  const aside = (
     <>
+      <SideCard title="At a glance">
+        <dl>
+          <StatRow label="Active" value={products.length - archived} tone="paid" />
+          <StatRow label="Archived" value={archived} />
+          <StatRow label="Featured" value={featured} />
+        </dl>
+      </SideCard>
+      {byCategory.length > 0 && (
+        <SideCard title="By category">
+          <ul>
+            {byCategory.map(([name, count]) => (
+              <BarRow key={name} label={name} count={count} max={maxCount} />
+            ))}
+          </ul>
+        </SideCard>
+      )}
+      <SideCard title="Shortcuts" className="px-3">
+        <nav aria-label="Catalog shortcuts" className="-mx-0.5">
+          <ShortcutLink href={`${base}/categories`} label="Categories" />
+          <ShortcutLink href={`${base}/sizes`} label="Sizes" />
+          <ShortcutLink href={`${base}/colors`} label="Colors" />
+          <ShortcutLink href={`${base}/billboards`} label="Billboards" />
+        </nav>
+      </SideCard>
+    </>
+  );
+
+  return (
+    <PageWithAside aside={aside}>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <Heading
           title={`Products (${products.length})`}
@@ -52,6 +93,6 @@ export const ProductClient = ({
         <SectionHeading title="APIs" description="API routes for Products" />
         <ApiList entityName="products" entityNameId="productId" />
       </section>
-    </>
+    </PageWithAside>
   );
 };
