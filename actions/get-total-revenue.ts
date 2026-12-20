@@ -13,7 +13,7 @@ export const getTotalRevenue = async (storeId: string) => {
 
   const totalRevenue = paidOrders.reduce((total, order) => {
     total += order.orderItems.reduce((sum, item) => {
-      sum += Number(item.product!.price) * Number(item.quantity)
+      sum += Number(item.unitPrice ?? item.product!.price) * Number(item.quantity)
       return sum;
     }, 0)
     return total;

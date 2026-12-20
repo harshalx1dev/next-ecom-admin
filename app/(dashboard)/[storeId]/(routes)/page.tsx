@@ -82,7 +82,7 @@ const DashboardPage = async ({ params }: DashboardPageProps) => {
     for (const item of order.orderItems) {
       if (!item.product) continue;
       const entry = revenueByProduct.get(item.productId) ?? { name: item.product.name, revenue: 0 };
-      entry.revenue += Number(item.product.price) * Number(item.quantity);
+      entry.revenue += Number(item.unitPrice ?? item.product.price) * Number(item.quantity);
       revenueByProduct.set(item.productId, entry);
     }
   }

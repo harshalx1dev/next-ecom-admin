@@ -147,6 +147,7 @@ export interface OrderItem {
     orderId: string;
     productId: string;
     quantity: number | string;
+    unitPrice?: string | number | null;
     // product relation is usually included when fetching orders
     product?: Product; 
 }

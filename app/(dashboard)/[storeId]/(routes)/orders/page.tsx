@@ -27,8 +27,8 @@ const OrdersPage = async ({
       address,
       isPaid,
       products: orderItems.map(item => item.product!.name).join(', '),
-      totalPrice: priceFormatter.format(orderItems.reduce((total, item) => total + Number(item.product!.price) * Number(item.quantity), 0)),
-      total: orderItems.reduce((total, item) => total + Number(item.product!.price) * Number(item.quantity), 0),
+      totalPrice: priceFormatter.format(orderItems.reduce((total, item) => total + Number(item.unitPrice ?? item.product!.price) * Number(item.quantity), 0)),
+      total: orderItems.reduce((total, item) => total + Number(item.unitPrice ?? item.product!.price) * Number(item.quantity), 0),
       createdAt: format(createdAt, "MMM d, yyyy"),
     })
   );

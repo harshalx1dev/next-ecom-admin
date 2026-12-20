@@ -29,7 +29,7 @@ export const getGraphRevenue = async (storeId: string) => {
     let revenueOfOrder = 0;
 
     for (const item of order.orderItems) {
-      revenueOfOrder += Number(item.product!.price) * Number(item.quantity);
+      revenueOfOrder += Number(item.unitPrice ?? item.product!.price) * Number(item.quantity);
     }
 
     monthlyRevenue[month] = (monthlyRevenue[month] || 0) + revenueOfOrder;
