@@ -21,7 +21,7 @@ const ProductsPage = async ({
   }
 
   const formattedProducts: ProductColumn[] = products.map(
-    ({ id, name, isFeatured, isArchived, price, category, size, color, createdAt }) => ({
+    ({ id, name, isFeatured, isArchived, price, category, size, color, variants, createdAt }) => ({
       id,
       name,
       isFeatured,
@@ -30,6 +30,10 @@ const ProductsPage = async ({
       category: category!.name,
       size: size!.name,
       color: color!.value,
+      totalStock: variants?.length
+        ? variants.reduce((sum, v) => sum + v.stock, 0)
+        : null,
+      lowStock: !!variants?.some((v) => v.stock >= 1 && v.stock <= 3),
       createdAt: format(createdAt, "MMM d, yyyy"),
     })
   );

@@ -129,9 +129,20 @@ export interface Product {
     size?: Size;
     color?: Color;
     images?: Image[];
+    variants?: ProductVariant[];
     
     createdAt: Date;
     updatedAt: Date;
+}
+
+export interface ProductVariant {
+    id: string;
+    productId: string;
+    sizeId: string;
+    colorId: string;
+    stock: number;
+    size: Pick<Size, "id" | "name" | "value">;
+    color: Pick<Color, "id" | "name" | "value">;
 }
 
 export type ProductWithImages = Product & {
@@ -150,6 +161,10 @@ export interface OrderItem {
     unitPrice?: string | number | null;
     // product relation is usually included when fetching orders
     product?: Product; 
+    variant?: {
+        size: { name: string };
+        color: { name: string; value: string };
+    } | null;
 }
 
 export interface Order {

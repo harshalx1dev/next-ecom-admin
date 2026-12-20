@@ -23,6 +23,7 @@ export const ProductClient = ({
   const addNew = () => router.push(`/${params.storeId}/products/new`);
 
   const archived = products.filter((p) => p.isArchived).length;
+  const outOfStock = products.filter((p) => p.totalStock === 0).length;
   const featured = products.filter((p) => p.isFeatured).length;
   const byCategory = Object.entries(
     products.reduce<Record<string, number>>((acc, p) => {
@@ -40,6 +41,7 @@ export const ProductClient = ({
           <StatRow label="Active" value={products.length - archived} tone="paid" />
           <StatRow label="Archived" value={archived} />
           <StatRow label="Featured" value={featured} />
+          <StatRow label="Out of stock" value={outOfStock} tone="pending" />
         </dl>
       </SideCard>
       {byCategory.length > 0 && (

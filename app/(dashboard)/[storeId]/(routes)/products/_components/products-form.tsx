@@ -26,11 +26,11 @@ import { zodResolver } from "@hookform/resolvers/zod";
 // import { Category, Color, Image, Product, Size } from "@/lib/types";
 import { Category, Color, Image, Product, Size } from "@/lib/types";
 import axios from "axios";
-import { Trash } from "lucide-react";
+import { Plus, Trash, X } from "lucide-react";
 import { useParams } from "next/navigation";
 import useRouter from "@/hooks/use-router";
 import { useState, useTransition } from "react";
-import { useForm } from "react-hook-form";
+import { useFieldArray, useForm } from "react-hook-form";
 import toast from "react-hot-toast";
 import * as zod from "zod";
 
@@ -54,6 +54,29 @@ const formSchema = zod.object({
   colorId: zod.string().min(1),
   isFeatured: zod.boolean().optional(),
   isArchived: zod.boolean().optional(),
+  variants: zod
+    .object({
+      sizeId: zod.string().min(1, "Pick a size"),
+      colorId: zod.string().min(1, "Pick a color"),
+      stock: zod.coerce.number().int("Whole numbers only").min(0, "Can't be negative"),
+    })
+    .array()
+    .default([])
+    .superRefine((variants, ctx) => {
+      const seen = new Set<string>();
+      variants.forEach((variant, index) => {
+        if (!variant.sizeId || !variant.colorId) return;
+        const key = `${variant.sizeId}:${variant.colorId}`;
+        if (seen.has(key)) {
+          ctx.addIssue({
+            code: "custom",
+            path: [index, "colorId"],
+            message: "This size and color is already listed",
+          });
+        }
+        seen.add(key);
+      });
+    }),
 });
 
 type ProductsFormSchema = zod.infer<typeof formSchema>;
@@ -75,6 +98,11 @@ export const ProductsForm = ({
       ? {
           ...initialData,
           images: initialData.images || [],
+          variants: (initialData.variants ?? []).map((v) => ({
+            sizeId: v.sizeId,
+            colorId: v.colorId,
+            stock: v.stock,
+          })),
           price: parseFloat(String(initialData.price)),
         }
       : {
@@ -86,8 +114,15 @@ export const ProductsForm = ({
           colorId: "",
           isFeatured: false,
           isArchived: false,
+          variants: [],
         },
   });
+
+  const {
+    fields: variantFields,
+    append: appendVariant,
+    remove: removeVariant,
+  } = useFieldArray({ control: form.control, name: "variants" });
 
   const title = initialData ? "Edit Product" : "Create Product";
   const description = initialData
@@ -188,7 +223,8 @@ export const ProductsForm = ({
         ) : (
           ""
         )}
-      </div>      <Form {...form}>
+      </div>
+      <Form {...form}>
         <form
           className="w-full space-y-8"
           onSubmit={form.handleSubmit(productsSubmitHandler)}
@@ -304,7 +340,7 @@ export const ProductsForm = ({
               render={({ field }) => {
                 return (
                   <FormItem>
-                    <FormLabel>Size</FormLabel>
+                    <FormLabel>Default size</FormLabel>
                     <Select
                       disabled={isPending}
                       onValueChange={field.onChange}
@@ -339,7 +375,7 @@ export const ProductsForm = ({
               render={({ field }) => {
                 return (
                   <FormItem>
-                    <FormLabel>Color</FormLabel>
+                    <FormLabel>Default color</FormLabel>
                     <Select
                       disabled={isPending}
                       onValueChange={field.onChange}
@@ -418,6 +454,142 @@ export const ProductsForm = ({
             />
           </div>
 
+          <section
+            aria-labelledby="variants-heading"
+            className="space-y-4 rounded-2xl border bg-card p-4 sm:p-5"
+          >
+            <div className="space-y-1">
+              <h2 id="variants-heading" className="font-display text-lg font-semibold tracking-[-0.02em]">
+                Variants and stock
+              </h2>
+              <p className="text-muted-foreground text-sm">
+                Leave empty to sell this product as a single item without stock
+                tracking. With variants, shoppers pick a size and color and
+                can&apos;t buy more than the stock.
+              </p>
+            </div>
+
+            {variantFields.length > 0 && (
+              <ul className="space-y-4 md:space-y-3">
+                {variantFields.map((variantField, index) => (
+                  <li
+                    key={variantField.id}
+                    className="grid grid-cols-1 items-start gap-3 border-b pb-4 last:border-b-0 last:pb-0 md:grid-cols-[1fr_1fr_8rem_auto] md:border-b-0 md:pb-0"
+                  >
+                    <FormField
+                      control={form.control}
+                      name={`variants.${index}.sizeId`}
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel className="md:sr-only">Size</FormLabel>
+                          <Select
+                            disabled={isPending}
+                            onValueChange={field.onChange}
+                            value={field.value}
+                          >
+                            <FormControl>
+                              <SelectTrigger className="w-full">
+                                <SelectValue placeholder="Size" />
+                              </SelectTrigger>
+                            </FormControl>
+                            <SelectContent>
+                              {sizes.map((size) => (
+                                <SelectItem key={size.id} value={size.id}>
+                                  {size.name}
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+
+                    <FormField
+                      control={form.control}
+                      name={`variants.${index}.colorId`}
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel className="md:sr-only">Color</FormLabel>
+                          <Select
+                            disabled={isPending}
+                            onValueChange={field.onChange}
+                            value={field.value}
+                          >
+                            <FormControl>
+                              <SelectTrigger className="w-full">
+                                <SelectValue placeholder="Color" />
+                              </SelectTrigger>
+                            </FormControl>
+                            <SelectContent>
+                              {colors.map((color) => (
+                                <SelectItem key={color.id} value={color.id}>
+                                  <span
+                                    aria-hidden="true"
+                                    className="border-line size-4 shrink-0 rounded-full border"
+                                    style={{ backgroundColor: color.value }}
+                                  />
+                                  {color.name}
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+
+                    <FormField
+                      control={form.control}
+                      name={`variants.${index}.stock`}
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel className="md:sr-only">Stock</FormLabel>
+                          <FormControl>
+                            <Input
+                              type="number"
+                              inputMode="numeric"
+                              min={0}
+                              step={1}
+                              disabled={isPending}
+                              placeholder="Stock"
+                              {...field}
+                              value={field.value as number}
+                            />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="icon"
+                      disabled={isPending}
+                      aria-label={`Remove variant ${index + 1}`}
+                      className="max-md:w-full md:mt-0.5"
+                      onClick={() => removeVariant(index)}
+                    >
+                      <X />
+                      <span className="md:sr-only">Remove</span>
+                    </Button>
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            <Button
+              type="button"
+              variant="outline"
+              disabled={isPending}
+              onClick={() => appendVariant({ sizeId: "", colorId: "", stock: 0 })}
+            >
+              <Plus />
+              Add variant
+            </Button>
+          </section>
+
           <Button
             className="w-full sm:w-auto"
             size={"lg"}
@@ -427,6 +599,7 @@ export const ProductsForm = ({
             {action}
           </Button>
         </form>
-      </Form>    </>
+      </Form>
+    </>
   );
 };

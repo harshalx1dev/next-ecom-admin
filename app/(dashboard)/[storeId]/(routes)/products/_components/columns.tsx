@@ -13,6 +13,9 @@ export type ProductColumn = {
   color: string;
   isFeatured: boolean;
   isArchived: boolean;
+  /** null = no variants (stock not tracked) */
+  totalStock: number | null;
+  lowStock: boolean;
   createdAt: string;
 };
 
@@ -69,6 +72,30 @@ export const columns: ColumnDef<ProductColumn>[] = [
         <span className="num text-[13px]">{row.original.color}</span>
       </div>
     ),
+  },
+  {
+    accessorKey: "totalStock",
+    header: "Stock",
+    cell: ({ row }) => {
+      const { totalStock, lowStock } = row.original;
+      if (totalStock === null) {
+        return (
+          <span className="text-muted-foreground" aria-label="Stock not tracked">
+            —
+          </span>
+        );
+      }
+      return (
+        <div className="flex items-center gap-x-2.5">
+          <span className="num text-[13px]">{totalStock}</span>
+          {totalStock === 0 ? (
+            <StatusChip tone="pending">Out of stock</StatusChip>
+          ) : lowStock ? (
+            <StatusChip tone="pending">Low</StatusChip>
+          ) : null}
+        </div>
+      );
+    },
   },
   {
     accessorKey: "createdAt",
