@@ -10,13 +10,14 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import { PasswordInput } from "@/components/ui/password-input";
 import Link from "@/components/ui/link";
+import useRouter from "@/hooks/use-router";
 import { ResponseBody } from "@/lib/types";
 import { fetchAxios } from "@/lib/utils";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AxiosError } from "axios";
-import { StoreIcon } from "lucide-react";
-import useRouter from "@/hooks/use-router";
+import { Loader2 } from "lucide-react";
 import { useTransition } from "react";
 import { useForm } from "react-hook-form";
 import toast from "react-hot-toast";
@@ -33,6 +34,7 @@ type RegisterFormSchema = zod.infer<typeof formSchema>;
 export const SignUp = () => {
   const [isPending, startTransition] = useTransition();
   const router = useRouter();
+
   const form = useForm<RegisterFormSchema>({
     resolver: zodResolver(formSchema),
     values: {
@@ -65,17 +67,12 @@ export const SignUp = () => {
   };
 
   return (
-    <div className="p-12 min-w-[600px] bg-primary text-primary-foreground text-center rounded-xl">
-      <div className="flex flex-row-reverse justify-center items-center gap-x-2 mb-2">
-        <StoreIcon size={24} />
-        <h1 className="text-2xl font-bold font-mono">StoreFlowNest</h1>
-      </div>
-      <p className="text-base mb-8">
-        Please register to view and handle your stores
-      </p>
+    <div className="rise w-full max-w-[420px]">
+      <h1 className="font-display text-[2.25rem] leading-[1.08] font-semibold tracking-[-0.035em]">Create your account</h1>
+      <p className="text-muted-foreground mt-2 mb-8">Register to view and handle your stores.</p>
 
       <Form {...form}>
-        <form className="flex flex-col gap-y-8" onSubmit={form.handleSubmit(handleSubmit)}>
+        <form className="flex flex-col gap-y-6" noValidate onSubmit={form.handleSubmit(handleSubmit)}>
           <FormField
             control={form.control}
             name="name"
@@ -85,12 +82,12 @@ export const SignUp = () => {
                 <FormControl>
                   <Input
                     {...field}
+                    autoComplete="name"
                     disabled={isPending}
                     placeholder="John Doe"
-                    className="border-primary-foreground rounded-sm h-10"
                   />
                 </FormControl>
-                <FormMessage className="text-left" />
+                <FormMessage />
               </FormItem>
             )}
           />
@@ -104,12 +101,12 @@ export const SignUp = () => {
                   <Input
                     type="email"
                     {...field}
+                    autoComplete="email"
                     disabled={isPending}
                     placeholder="john.doe@mail.com"
-                    className="border-primary-foreground rounded-sm h-10"
                   />
                 </FormControl>
-                <FormMessage className="text-left" />
+                <FormMessage />
               </FormItem>
             )}
           />
@@ -120,22 +117,27 @@ export const SignUp = () => {
               <FormItem>
                 <FormLabel>Password</FormLabel>
                 <FormControl>
-                  <Input
-                    type="password"
+                  <PasswordInput
                     {...field}
+                    autoComplete="new-password"
                     disabled={isPending}
-                    placeholder="********"
-                    className="border-primary-foreground rounded-sm h-10"
+                    placeholder="At least 8 characters"
                   />
                 </FormControl>
-                <FormMessage className="text-left" />
+                <FormMessage />
               </FormItem>
             )}
           />
-          <Button size={"lg"} className="bg-primary-foreground w-full max-w-[70%] mx-auto text-primary hover:text-primary-foreground hover:bg-primary hover:border-primary-foreground hover:border transition-all duration-500 cursor-pointer" type="submit" disabled={isPending}>Sign Up</Button>
+          <Button size={"lg"} className="w-full" type="submit" disabled={isPending}>
+            {isPending && <Loader2 className="animate-spin" aria-hidden="true" />}
+            Sign up
+          </Button>
         </form>
       </Form>
-      <Link href={'/sign-in'} className="block mt-4 text-sm underline">Already have an account? Sign In!</Link>
+      <p className="text-muted-foreground mt-6 text-sm">
+        Already have an account?{" "}
+        <Link href={'/sign-in'} className="text-chart font-semibold underline underline-offset-4">Sign in</Link>
+      </p>
     </div>
   );
 };

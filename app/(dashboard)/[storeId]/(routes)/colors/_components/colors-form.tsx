@@ -12,7 +12,6 @@ import {
 } from "@/components/ui/form";
 import { Heading } from "@/components/ui/heading";
 import { Input } from "@/components/ui/input";
-import { Separator } from "@/components/ui/separator";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Color } from "@/lib/types";
 import axios from "axios";
@@ -130,14 +129,15 @@ export const ColorsForm = ({ initialData }: ColorsFormProps) => {
         onClose={() => setOpen(false)}
         onConfirm={colorHandler}
       />
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-end justify-between gap-4">
         <Heading title={title} description={description} />
         {initialData ? (
           <Button
             disabled={isPending}
             className="cursor-pointer"
             variant={"destructive"}
-            color={"icon"}
+            size={"icon"}
+            aria-label="Delete"
             onClick={() => setOpen(true)}
           >
             <Trash className="w-4 h-4" />
@@ -145,14 +145,12 @@ export const ColorsForm = ({ initialData }: ColorsFormProps) => {
         ) : (
           ""
         )}
-      </div>
-      <Separator />
-      <Form {...form}>
+      </div>      <Form {...form}>
         <form
-          className="space-y-8 w-full"
+          className="w-full space-y-8"
           onSubmit={form.handleSubmit(colorsSubmitHandler)}
         >
-          <div className="grid grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
             <FormField
               control={form.control}
               name="name"
@@ -187,7 +185,7 @@ export const ColorsForm = ({ initialData }: ColorsFormProps) => {
                           {...field}
                         />
                         <div
-                          className="border p-4 rounded-full"
+                          className="border-line size-11 shrink-0 rounded-full border"
                           style={{ backgroundColor: field.value }}
                         />
                       </div>
@@ -199,16 +197,14 @@ export const ColorsForm = ({ initialData }: ColorsFormProps) => {
             />
           </div>
           <Button
-            className="ml-auto cursor-pointer"
-            color={"lg"}
+            className="w-full sm:w-auto"
+            size={"lg"}
             type="submit"
             disabled={isPending}
           >
             {action}
           </Button>
         </form>
-      </Form>
-      <Separator />
-    </>
+      </Form>    </>
   );
 };

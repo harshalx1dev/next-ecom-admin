@@ -10,13 +10,14 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import { PasswordInput } from "@/components/ui/password-input";
 import Link from "@/components/ui/link";
 import useRouter from "@/hooks/use-router";
 import { ResponseBody } from "@/lib/types";
 import { fetchAxios } from "@/lib/utils";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AxiosError } from "axios";
-import { StoreIcon } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import { useTransition } from "react";
 import { useForm } from "react-hook-form";
 import toast from "react-hot-toast";
@@ -61,62 +62,63 @@ export const SignIn = () => {
   };
 
   return (
-    <div className="p-12 min-w-[600px] bg-primary text-primary-foreground text-center rounded-xl">
-      <div className="flex flex-row-reverse justify-center items-center gap-x-2 mb-2">
-        <StoreIcon size={24} />
-        <h1 className="text-2xl font-bold font-mono">StoreFlowNest</h1>
-      </div>
-      <p className="text-base mb-8">Please login to view and handle your stores</p>
+    <div className="rise w-full max-w-[420px]">
+      <h1 className="font-display text-[2.25rem] leading-[1.08] font-semibold tracking-[-0.035em]">Sign in</h1>
+      <p className="text-muted-foreground mt-2 mb-8">Log in to view and handle your stores.</p>
 
-      <div>
-        <Form {...form}>
-          <form className="flex flex-col gap-y-8" onSubmit={form.handleSubmit(handleSubmit)}>
-            <FormField
-              control={form.control}
-              name="email"
-              render={({ field }) => {
-                return (
-                  <FormItem>
-                    <FormLabel>Email ID</FormLabel>
-                    <FormControl>
-                      <Input
-                        {...field}
-                        className="border-primary-foreground rounded-sm h-10"
-                        disabled={isPending}
-                        placeholder="john.doe@mail.com"
-                      />
-                    </FormControl>
-                    <FormMessage className="text-left" />
-                  </FormItem>
-                );
-              }}
-            />
-            <FormField
-              control={form.control}
-              name="password"
-              render={({ field }) => {
-                return (
-                  <FormItem>
-                    <FormLabel>Password</FormLabel>
-                    <FormControl>
-                      <Input
-                        className="border-primary-foreground rounded-sm h-10"
-                        {...field}
-                        disabled={isPending}
-                        type="password"
-                        placeholder="********"
-                      />
-                    </FormControl>
-                    <FormMessage className="text-left" />
-                  </FormItem>
-                );
-              }}
-            />
-            <Button size={"lg"} className="bg-primary-foreground w-full max-w-[70%] mx-auto text-primary hover:text-primary-foreground hover:bg-primary hover:border-primary-foreground hover:border transition-all duration-500 cursor-pointer" type="submit" disabled={isPending}>Sign In</Button>
-          </form>
-        </Form>
-        <Link href={'/sign-up'} className="block text-sm underline mt-4">Don&apos;t have an account? Register now!</Link>
-      </div>
+      <Form {...form}>
+        <form className="flex flex-col gap-y-6" noValidate onSubmit={form.handleSubmit(handleSubmit)}>
+          <FormField
+            control={form.control}
+            name="email"
+            render={({ field }) => {
+              return (
+                <FormItem>
+                  <FormLabel>Email</FormLabel>
+                  <FormControl>
+                    <Input
+                      {...field}
+                      type="email"
+                      autoComplete="email"
+                      disabled={isPending}
+                      placeholder="john.doe@mail.com"
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              );
+            }}
+          />
+          <FormField
+            control={form.control}
+            name="password"
+            render={({ field }) => {
+              return (
+                <FormItem>
+                  <FormLabel>Password</FormLabel>
+                  <FormControl>
+                    <PasswordInput
+                      {...field}
+                      autoComplete="current-password"
+                      disabled={isPending}
+                      placeholder="Your password"
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              );
+            }}
+          />
+          <Button size={"lg"} className="w-full" type="submit" disabled={isPending}>
+            {isPending && <Loader2 className="animate-spin" aria-hidden="true" />}
+            Sign in
+          </Button>
+        </form>
+      </Form>
+      <p className="text-muted-foreground mt-6 text-sm">
+        Don&apos;t have an account?{" "}
+        <Link href={'/sign-up'} className="text-chart font-semibold underline underline-offset-4">Register now</Link>
+      </p>
     </div>
   );
 };

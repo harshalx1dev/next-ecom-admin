@@ -34,18 +34,19 @@ export const ImageUpload = ({
 
   return (
     <div>
-      <div className="mb-4 flex items-center gap-4">
+      <div className="mb-4 flex flex-wrap items-center gap-4">
         {value?.map((url) => (
           <div
             key={url}
-            className="relative w-[200px] h-[200px] rounded-md overflow-hidden"
+            className="border-line group relative size-[168px] overflow-hidden rounded-2xl border"
           >
-            <div className="z-10 absolute top-2 right-2">
+            <div className="absolute top-2 right-2 z-10">
               <Button
                 type="button"
                 variant={"destructive"}
                 size={"icon"}
-                className="cursor-pointer"
+                aria-label="Remove image"
+                className="size-9 opacity-100 transition-opacity md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100"
                 onClick={() => onRemove(url)}
               >
                 <Trash className="w-4 h-4" />
@@ -53,8 +54,8 @@ export const ImageUpload = ({
             </div>
             <Image
               fill
-              className="object-cover"
-              alt="Image"
+              className="object-cover transition-transform duration-700 ease-out-expo group-hover:scale-105"
+              alt="Uploaded image"
               src={url}
             />
           </div>
@@ -75,10 +76,9 @@ export const ImageUpload = ({
               disabled={disabled}
               variant={"secondary"}
               onClick={onClick}
-              className="cursor-pointer"
             >
-              <ImagePlus className="h-4 w-4 mr-2" />
-              Upload an Image
+              <ImagePlus className="h-4 w-4" />
+              Upload an image
             </Button>
           );
         }}

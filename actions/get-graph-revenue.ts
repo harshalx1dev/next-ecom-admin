@@ -18,14 +18,18 @@ export const getGraphRevenue = async (storeId: string) => {
 
   const monthlyRevenue: { [key: number]: number } = {};
 
+  // Only the current year, so January 2025 and January 2026 are not merged into one bar
+  const currentYear = new Date().getFullYear();
+
   for (const order of paidOrders) {
-    console.log(order.createdAt, typeof order.createdAt);
-    
-    const month = new Date(order.createdAt).getMonth();
+    const orderDate = new Date(order.createdAt);
+    if (orderDate.getFullYear() !== currentYear) continue;
+
+    const month = orderDate.getMonth();
     let revenueOfOrder = 0;
 
     for (const item of order.orderItems) {
-      revenueOfOrder += Number(item.product!.price);
+      revenueOfOrder += Number(item.product!.price) * Number(item.quantity);
     }
 
     monthlyRevenue[month] = (monthlyRevenue[month] || 0) + revenueOfOrder;

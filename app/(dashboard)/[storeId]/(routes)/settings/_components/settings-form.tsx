@@ -13,7 +13,6 @@ import {
 } from "@/components/ui/form";
 import { Heading } from "@/components/ui/heading";
 import { Input } from "@/components/ui/input";
-import { Separator } from "@/components/ui/separator";
 import { useOrigin } from "@/hooks/use-origin";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Store } from "@/lib/types";
@@ -107,25 +106,24 @@ export const SettingsForm = ({ initialData }: SettingsFormProps) => {
   return (
     <>
       <AlertModal loading={isPending} open={open} onClose={() => setOpen(false)} onConfirm={deleteStoreHandler} />
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-end justify-between gap-4">
         <Heading title="Settings" description="Manage your store preferences" />
         <Button
           disabled={isPending}
           className="cursor-pointer"
           variant={"destructive"}
           size={"icon"}
+          aria-label="Delete"
           onClick={() => setOpen(true)}
         >
           <Trash className="w-4 h-4" />
         </Button>
-      </div>
-      <Separator />
-      <Form {...form}>
+      </div>      <Form {...form}>
         <form
-          className="space-y-8 w-full"
+          className="w-full space-y-8"
           onSubmit={form.handleSubmit(settingsSubmitHandler)}
         >
-          <div className="grid grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
             <FormField
               control={form.control}
               name="name"
@@ -147,7 +145,7 @@ export const SettingsForm = ({ initialData }: SettingsFormProps) => {
             />
           </div>
           <Button
-            className="ml-auto cursor-pointer"
+            className="w-full sm:w-auto"
             size={"lg"}
             type="submit"
             disabled={isPending}
@@ -155,9 +153,7 @@ export const SettingsForm = ({ initialData }: SettingsFormProps) => {
             Save Changes
           </Button>
         </form>
-      </Form>
-      <Separator />
-      <ApiAlert title="NEXT_API_URL" description={`${origin}/api/${initialData.id}`} variant="public" />
+      </Form>      <ApiAlert title="NEXT_API_URL" description={`${origin}/api/${initialData.id}`} variant="public" />
     </>
   );
 };

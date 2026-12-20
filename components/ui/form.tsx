@@ -13,6 +13,7 @@ import {
   type FieldValues,
 } from "react-hook-form"
 
+import { CircleAlert } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Label } from "@/components/ui/label"
 
@@ -129,7 +130,7 @@ function FormDescription({ className, ...props }: React.ComponentProps<"p">) {
     <p
       data-slot="form-description"
       id={formDescriptionId}
-      className={cn("text-muted-foreground text-sm", className)}
+      className={cn("text-muted-foreground text-[13px] leading-snug", className)}
       {...props}
     />
   )
@@ -147,10 +148,12 @@ function FormMessage({ className, ...props }: React.ComponentProps<"p">) {
     <p
       data-slot="form-message"
       id={formMessageId}
-      className={cn("text-destructive text-sm", className)}
+      role="alert"
+      className={cn("text-destructive flex items-start gap-1.5 text-[13px] leading-snug font-medium animate-in fade-in slide-in-from-top-1 duration-300", className)}
       {...props}
     >
-      {body}
+      <CircleAlert className="mt-px size-3.5 shrink-0" aria-hidden="true" />
+      <span>{body}</span>
     </p>
   )
 }

@@ -72,7 +72,7 @@ export const CellAction = ({ data }: CellActionProps) => {
       <AlertModal open={open} loading={isPending} onClose={() => setOpen(false)} onConfirm={onDelete} />
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button variant={"ghost"} className="p-0 w-8 h-8 cursor-pointer">
+          <Button variant={"ghost"} size={"icon"} aria-label="Open actions menu">
             <span className="sr-only">Open Menu</span>
             <MoreHorizontal className="h-4 w-4" />
           </Button>

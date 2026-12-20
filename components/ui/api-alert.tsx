@@ -36,17 +36,17 @@ export const ApiAlert = ({
   }
 
   return (
-    <Alert>
+    <Alert className="transition-colors duration-200 hover:border-muted-foreground">
       <Server className="w-4 h-4" />
       <AlertTitle className="flex items-center gap-x-2">
-        {title}
+        <span className="num text-[13px]">{title}</span>
         <Badge variant={variantMap[variant]}>{textMap[variant]}</Badge>
       </AlertTitle>
-      <AlertDescription className="mt-4 flex items-center justify-between">
-        <code className="relative rounded bg-muted px-[0.3rem] py-[0.2rem] font-mono text-sm font-semibold">
+      <AlertDescription className="mt-3 flex w-full min-w-0 items-center justify-between gap-3">
+        <code className="num bg-surface-2 text-foreground min-w-0 overflow-x-auto rounded-lg px-2.5 py-1.5 text-[12.5px] whitespace-nowrap">
           {description}
         </code>
-        <Button className="cursor-pointer" size={'icon'} variant={"outline"} onClick={copyLink}>
+        <Button className="shrink-0" size={'icon'} variant={"outline"} aria-label={`Copy ${title} URL`} onClick={copyLink}>
           <Copy className="w-4 h-4" />
         </Button>
       </AlertDescription>

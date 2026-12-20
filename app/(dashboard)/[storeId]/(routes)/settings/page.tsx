@@ -22,11 +22,9 @@ const SettingsPage = async ({ params }: SettingsPageProps) => {
   if (!currentStore) return redirect('/');
 
   return (
-    <div className="flex-col">
-      <div className="flex-1 space-y-4 p-8 pt-6">
+    <div className="stagger space-y-6 pt-2">
         <SettingsForm initialData={currentStore} />
       </div>
-    </div>
   )
 };
 

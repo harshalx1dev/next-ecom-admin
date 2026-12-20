@@ -1,9 +1,8 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { Heading } from "@/components/ui/heading";
-import { Separator } from "@/components/ui/separator";
-import { Plus } from "lucide-react";
+import { Heading, SectionHeading } from "@/components/ui/heading";
+import { GalleryHorizontalEnd, Plus } from "lucide-react";
 import { useParams } from "next/navigation";
 import useRouter from "@/hooks/use-router";
 import { BillboardColumn, columns } from "./columns";
@@ -20,26 +19,39 @@ export const BillboardClient = ({
 
   if (!billboards) billboards = [];
 
+  const addNew = () => router.push(`/${params.storeId}/billboards/new`);
+
   return (
     <>
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-end justify-between gap-4">
         <Heading
           title={`Billboards (${billboards.length})`}
           description="Manage billboards for your store"
         />
-        <Button
-          className="cursor-pointer"
-          onClick={() => router.push(`/${params.storeId}/billboards/new`)}
-        >
-          <Plus className="mr-2 h-4 w-4" />
-          Add New
+        <Button onClick={addNew}>
+          <Plus />
+          Add new
         </Button>
       </div>
-      <Separator />
-      <DataTable columns={columns} data={billboards} searchKey="label" />
-      <Heading title="APIs" description="API Routes for Billboards" />
-      <Separator />
-      <ApiList entityName="billboards" entityNameId="billboardId" />
+      <DataTable
+        columns={columns}
+        data={billboards}
+        searchKey="label"
+        searchPlaceholder="Search billboards"
+        emptyIcon={<GalleryHorizontalEnd />}
+        emptyTitle="No billboards yet"
+        emptyDescription="Billboards are the large banners at the top of your storefront. Add one, then attach it to a category."
+        emptyAction={
+          <Button onClick={addNew}>
+            <Plus />
+            Add billboard
+          </Button>
+        }
+      />
+      <section className="space-y-4 pt-6">
+        <SectionHeading title="APIs" description="API routes for Billboards" />
+        <ApiList entityName="billboards" entityNameId="billboardId" />
+      </section>
     </>
   );
 };

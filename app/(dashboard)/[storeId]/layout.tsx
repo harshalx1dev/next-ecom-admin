@@ -1,6 +1,4 @@
-"use server";
-
-import { NavBar } from "@/components/navbar";
+import { AppShell } from "@/components/shell/app-shell";
 import { ResponseBody, Store } from "@/lib/types";
 import { fetchAxios } from "@/lib/utils";
 import { redirect } from "next/navigation";
@@ -12,6 +10,7 @@ const DashboardLayout = async ({ children, params }: {
   const { storeId } = await params;
 
   let store;
+  let availableStores: Store[] = [];
 
   try {
     const { data } = await fetchAxios<ResponseBody<Store>>('get', `/api/stores/${storeId}`);
@@ -22,11 +21,17 @@ const DashboardLayout = async ({ children, params }: {
 
   if (!store) redirect('/');
 
+  try {
+    const { data } = await fetchAxios<ResponseBody<Store[]>>('get', '/api/stores');
+    if (data.data?.length) availableStores = data.data;
+  } catch (error) {
+    console.error('[ERROR] [DASHBOARD_LAYOUT_STORES]', error);
+  }
+
   return (
-    <>
-      <NavBar />
+    <AppShell stores={availableStores} storeId={storeId}>
       {children}
-    </>
+    </AppShell>
   )
 }
 

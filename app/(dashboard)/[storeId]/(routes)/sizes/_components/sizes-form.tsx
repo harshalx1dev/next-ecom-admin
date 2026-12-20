@@ -19,7 +19,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Separator } from "@/components/ui/separator";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Category, Size } from "@/lib/types";
 import axios from "axios";
@@ -139,7 +138,7 @@ export const SizesForm = ({ initialData, categories }: SizesFormProps) => {
         onClose={() => setOpen(false)}
         onConfirm={sizeHandler}
       />
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-end justify-between gap-4">
         <Heading title={title} description={description} />
         {initialData ? (
           <Button
@@ -147,6 +146,7 @@ export const SizesForm = ({ initialData, categories }: SizesFormProps) => {
             className="cursor-pointer"
             variant={"destructive"}
             size={"icon"}
+            aria-label="Delete"
             onClick={() => setOpen(true)}
           >
             <Trash className="w-4 h-4" />
@@ -154,14 +154,12 @@ export const SizesForm = ({ initialData, categories }: SizesFormProps) => {
         ) : (
           ""
         )}
-      </div>
-      <Separator />
-      <Form {...form}>
+      </div>      <Form {...form}>
         <form
-          className="space-y-8 w-full"
+          className="w-full space-y-8"
           onSubmit={form.handleSubmit(sizesSubmitHandler)}
         >
-          <div className="grid grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
             <FormField
               control={form.control}
               name="name"
@@ -214,7 +212,7 @@ export const SizesForm = ({ initialData, categories }: SizesFormProps) => {
                       defaultValue={field.value}
                     >
                       <FormControl>
-                        <SelectTrigger className="cursor-pointer w-full">
+                        <SelectTrigger className="w-full">
                           <SelectValue
                             defaultValue={field.value}
                             placeholder="Select a category"
@@ -236,7 +234,7 @@ export const SizesForm = ({ initialData, categories }: SizesFormProps) => {
             />
           </div>
           <Button
-            className="ml-auto cursor-pointer"
+            className="w-full sm:w-auto"
             size={"lg"}
             type="submit"
             disabled={isPending}
@@ -244,8 +242,6 @@ export const SizesForm = ({ initialData, categories }: SizesFormProps) => {
             {action}
           </Button>
         </form>
-      </Form>
-      <Separator />
-    </>
+      </Form>    </>
   );
 };

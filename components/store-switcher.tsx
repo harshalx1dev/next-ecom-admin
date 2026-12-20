@@ -6,8 +6,7 @@ import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, Command
 import { useStoreModal } from "@/hooks/use-store-modal";
 import { useParams } from "next/navigation";
 import useRouter from "@/hooks/use-router";
-import { Button } from "./ui/button";
-import { CheckIcon, ChevronsUpDown, PlusCircle, Store as StoreIcon } from "lucide-react";
+import { CheckIcon, ChevronsUpDown, PlusCircle } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 
@@ -16,6 +15,15 @@ type PopoverTriggerProps = React.ComponentPropsWithoutRef<typeof PopoverTrigger>
 interface StoreSwitcherProps extends PopoverTriggerProps {
   items: Store[];
 }
+
+const StoreInitial = ({ name }: { name?: string }) => (
+  <span
+    aria-hidden="true"
+    className="bg-lime text-on-lime grid size-5 shrink-0 place-items-center rounded-md text-[11px] font-bold uppercase"
+  >
+    {name?.trim().charAt(0) || "S"}
+  </span>
+);
 
 export const StoreSwitcher = ({ className, items }: StoreSwitcherProps) => {
   const [popoverOpen, setPopoverOpen] = useState(false);
@@ -28,30 +36,37 @@ export const StoreSwitcher = ({ className, items }: StoreSwitcherProps) => {
 
   const storeSelectHandler = (store: { label: string, value: string }) => {
     setPopoverOpen(false);
-    navRouter.push(`/${store.value}`);
+    if (store.value !== storeId) navRouter.push(`/${store.value}`);
   }
 
   return (
     <Popover open={popoverOpen} onOpenChange={setPopoverOpen}>
       <PopoverTrigger asChild>
-        <Button className={cn('min-w-[200px] justify-between', className)} variant={'outline'} size={'sm'} role="combobox" aria-expanded={popoverOpen} aria-label="Select a store">
-          <StoreIcon className="mr-2 w-4 h-4" />
-          {currentStore?.name}
-          <ChevronsUpDown className="ml-auto w-4 h-4 shrink-0 opacity-50" />
-        </Button>
+        <button
+          type="button"
+          aria-label="Select a store"
+          className={cn(
+            "border-line bg-card hover:border-muted-foreground inline-flex h-11 max-w-full min-w-0 cursor-pointer items-center gap-2.5 rounded-full border px-3.5 text-[15px] font-medium transition-[border-color,transform] duration-300 ease-out-expo hover:-translate-y-px min-[980px]:h-10",
+            className
+          )}
+        >
+          <StoreInitial name={currentStore?.name} />
+          <span className="truncate">{currentStore?.name ?? "Select store"}</span>
+          <ChevronsUpDown className="text-muted-foreground size-4 shrink-0" aria-hidden="true" />
+        </button>
       </PopoverTrigger>
-      <PopoverContent>
+      <PopoverContent align="start" className="w-[min(300px,calc(100vw-2rem))] p-0">
         <Command>
-          <CommandEmpty>No Stores Found!</CommandEmpty>
+          <CommandInput placeholder="Find store..." />
           <CommandList>
-            <CommandInput placeholder="Find store..." />
+            <CommandEmpty>No stores found.</CommandEmpty>
             <CommandGroup heading="Stores">
               {formattedItems?.map(item => {
                 return (
                   <CommandItem key={item.value} className="text-sm" onSelect={() => storeSelectHandler(item)}>
-                    <StoreIcon className="mr-2 h-4 w-4" />
-                    {item.label}
-                    <CheckIcon className={cn('ml-auth w-4 h-4', item.value === currentStore?.id ? 'opacity-100' : 'opacity-0')} />
+                    <StoreInitial name={item.label} />
+                    <span className="truncate">{item.label}</span>
+                    <CheckIcon className={cn('ml-auto size-4', item.value === currentStore?.id ? 'opacity-100' : 'opacity-0')} aria-hidden="true" />
                   </CommandItem>
                 )
               })}
@@ -64,8 +79,8 @@ export const StoreSwitcher = ({ className, items }: StoreSwitcherProps) => {
                 setPopoverOpen(false);
                 onOpen();
               }}>
-                <PlusCircle className="mr-2 w-5 h-5" />
-                Create Store
+                <PlusCircle className="size-4" aria-hidden="true" />
+                Create store
               </CommandItem>
             </CommandGroup>
           </CommandList>

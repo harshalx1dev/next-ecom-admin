@@ -22,7 +22,6 @@ import {
   SelectItem,
   SelectValue,
 } from "@/components/ui/select";
-import { Separator } from "@/components/ui/separator";
 import { zodResolver } from "@hookform/resolvers/zod";
 // import { Category, Color, Image, Product, Size } from "@/lib/types";
 import { Category, Color, Image, Product, Size } from "@/lib/types";
@@ -173,7 +172,7 @@ export const ProductsForm = ({
         onClose={() => setOpen(false)}
         onConfirm={deleteProductHandler}
       />
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-end justify-between gap-4">
         <Heading title={title} description={description} />
         {initialData ? (
           <Button
@@ -181,6 +180,7 @@ export const ProductsForm = ({
             className="cursor-pointer"
             variant={"destructive"}
             size={"icon"}
+            aria-label="Delete"
             onClick={() => setOpen(true)}
           >
             <Trash className="w-4 h-4" />
@@ -188,11 +188,9 @@ export const ProductsForm = ({
         ) : (
           ""
         )}
-      </div>
-      <Separator />
-      <Form {...form}>
+      </div>      <Form {...form}>
         <form
-          className="space-y-8 w-full"
+          className="w-full space-y-8"
           onSubmit={form.handleSubmit(productsSubmitHandler)}
         >
           <FormField
@@ -223,7 +221,7 @@ export const ProductsForm = ({
               );
             }}
           />
-          <div className="grid grid-cols-3 gap-8 items-start">
+          <div className="grid grid-cols-1 items-start gap-6 md:grid-cols-2 xl:grid-cols-3">
             <FormField
               control={form.control}
               name="name"
@@ -279,7 +277,7 @@ export const ProductsForm = ({
                       defaultValue={field.value}
                     >
                       <FormControl>
-                        <SelectTrigger className="cursor-pointer w-full">
+                        <SelectTrigger className="w-full">
                           <SelectValue
                             defaultValue={field.value}
                             placeholder="Select a category"
@@ -314,7 +312,7 @@ export const ProductsForm = ({
                       defaultValue={field.value}
                     >
                       <FormControl>
-                        <SelectTrigger className="cursor-pointer w-full">
+                        <SelectTrigger className="w-full">
                           <SelectValue
                             defaultValue={field.value}
                             placeholder="Select a size"
@@ -349,7 +347,7 @@ export const ProductsForm = ({
                       defaultValue={field.value}
                     >
                       <FormControl>
-                        <SelectTrigger className="cursor-pointer w-full">
+                        <SelectTrigger className="w-full">
                           <SelectValue
                             defaultValue={field.value}
                             placeholder="Select a color"
@@ -375,10 +373,10 @@ export const ProductsForm = ({
               name="isFeatured"
               render={({ field }) => {
                 return (
-                  <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4">
+                  <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-2xl border bg-card p-4 transition-colors duration-200 hover:border-muted-foreground">
                     <FormControl>
                       <Checkbox
-                        className="cursor-pointer w-5 h-5"
+                        className="mt-0.5"
                         onCheckedChange={field.onChange}
                         checked={field.value}
                       />
@@ -399,10 +397,10 @@ export const ProductsForm = ({
               name="isArchived"
               render={({ field }) => {
                 return (
-                  <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4">
+                  <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-2xl border bg-card p-4 transition-colors duration-200 hover:border-muted-foreground">
                     <FormControl>
                       <Checkbox
-                        className="cursor-pointer w-5 h-5"
+                        className="mt-0.5"
                         onCheckedChange={field.onChange}
                         checked={field.value}
                       />
@@ -421,7 +419,7 @@ export const ProductsForm = ({
           </div>
 
           <Button
-            className="ml-auto cursor-pointer"
+            className="w-full sm:w-auto"
             size={"lg"}
             type="submit"
             disabled={isPending}
@@ -429,8 +427,6 @@ export const ProductsForm = ({
             {action}
           </Button>
         </form>
-      </Form>
-      <Separator />
-    </>
+      </Form>    </>
   );
 };

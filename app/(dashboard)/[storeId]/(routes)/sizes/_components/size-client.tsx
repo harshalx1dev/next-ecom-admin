@@ -1,9 +1,8 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { Heading } from "@/components/ui/heading";
-import { Separator } from "@/components/ui/separator";
-import { Plus } from "lucide-react";
+import { Heading, SectionHeading } from "@/components/ui/heading";
+import { Ruler, Plus } from "lucide-react";
 import { useParams } from "next/navigation";
 import useRouter from "@/hooks/use-router";
 import { SizeColumn, columns } from "./columns";
@@ -20,26 +19,39 @@ export const SizeClient = ({
 
   if (!sizes) sizes = [];
 
+  const addNew = () => router.push(`/${params.storeId}/sizes/new`);
+
   return (
     <>
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-end justify-between gap-4">
         <Heading
           title={`Sizes (${sizes.length})`}
           description="Manage sizes for your store"
         />
-        <Button
-          className="cursor-pointer"
-          onClick={() => router.push(`/${params.storeId}/sizes/new`)}
-        >
-          <Plus className="mr-2 h-4 w-4" />
-          Add New
+        <Button onClick={addNew}>
+          <Plus />
+          Add new
         </Button>
       </div>
-      <Separator />
-      <DataTable columns={columns} data={sizes} searchKey="name" />
-      <Heading title="APIs" description="API Routes for Sizes" />
-      <Separator />
-      <ApiList entityName="sizes" entityNameId="sizeId" />
+      <DataTable
+        columns={columns}
+        data={sizes}
+        searchKey="name"
+        searchPlaceholder="Search sizes"
+        emptyIcon={<Ruler />}
+        emptyTitle="No sizes yet"
+        emptyDescription="Add the sizes your products come in, such as S, M and L."
+        emptyAction={
+          <Button onClick={addNew}>
+            <Plus />
+            Add size
+          </Button>
+        }
+      />
+      <section className="space-y-4 pt-6">
+        <SectionHeading title="APIs" description="API routes for Sizes" />
+        <ApiList entityName="sizes" entityNameId="sizeId" />
+      </section>
     </>
   );
 };

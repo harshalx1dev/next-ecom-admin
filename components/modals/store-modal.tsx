@@ -29,8 +29,6 @@ export const StoreModal = () => {
   const handleStoreSubmit = async (values: zod.infer<typeof StoreFormSchema>) => {
     startTransition(async () => {
       try {
-        form.reset();
-
         const createStoreRes = await axios.post('/api/stores', values);
 
         if (createStoreRes.status != 200) {
@@ -58,7 +56,7 @@ export const StoreModal = () => {
   return (
     <Modal title="Create Store" description="Add a new store to manage your products and categories" isOpen={isOpen} onClose={onClose}>
       <div>
-        <div className="space-y-4 pt-2 pb4">
+        <div className="space-y-4 pt-2">
           <Form {...form}>
             <form onSubmit={form.handleSubmit(handleStoreSubmit)}>
               <FormField
@@ -69,16 +67,16 @@ export const StoreModal = () => {
                     <FormItem>
                       <FormLabel>Store Name</FormLabel>
                       <FormControl>
-                        <Input disabled={isPending} placeholder="Enter your E-Commerce Store Name" {...field} />
+                        <Input disabled={isPending} autoComplete="off" placeholder="Store name" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
                   )
                 }}
               />
-              <div className="pt-6 space-x-2 flex items-center justify-end w-full">
-                <Button disabled={isPending} className="cursor-pointer" variant={'outline'}>Cancel</Button>
-                <Button disabled={isPending} className="cursor-pointer" variant={'default'} type="submit">Create</Button>
+              <div className="flex w-full flex-col-reverse items-stretch justify-end gap-2 pt-6 sm:flex-row sm:items-center">
+                <Button disabled={isPending} variant={'outline'} type="button" onClick={onClose}>Cancel</Button>
+                <Button disabled={isPending} variant={'default'} type="submit">Create</Button>
               </div>
             </form>
           </Form>

@@ -1,9 +1,8 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { Heading } from "@/components/ui/heading";
-import { Separator } from "@/components/ui/separator";
-import { Plus } from "lucide-react";
+import { Heading, SectionHeading } from "@/components/ui/heading";
+import { Package, Plus } from "lucide-react";
 import { useParams } from "next/navigation";
 import useRouter from "@/hooks/use-router";
 import { ProductColumn, columns } from "./columns";
@@ -20,26 +19,39 @@ export const ProductClient = ({
 
   if (!products) products = [];
 
+  const addNew = () => router.push(`/${params.storeId}/products/new`);
+
   return (
     <>
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-end justify-between gap-4">
         <Heading
           title={`Products (${products.length})`}
           description="Manage products for your store"
         />
-        <Button
-          className="cursor-pointer"
-          onClick={() => router.push(`/${params.storeId}/products/new`)}
-        >
-          <Plus className="mr-2 h-4 w-4" />
-          Add New
+        <Button onClick={addNew}>
+          <Plus />
+          Add new
         </Button>
       </div>
-      <Separator />
-      <DataTable columns={columns} data={products} searchKey="name" />
-      <Heading title="APIs" description="API Routes for Products" />
-      <Separator />
-      <ApiList entityName="products" entityNameId="productId" />
+      <DataTable
+        columns={columns}
+        data={products}
+        searchKey="name"
+        searchPlaceholder="Search products"
+        emptyIcon={<Package />}
+        emptyTitle="No products yet"
+        emptyDescription="Add your first product to start selling. You need a category, a size and a color first."
+        emptyAction={
+          <Button onClick={addNew}>
+            <Plus />
+            Add product
+          </Button>
+        }
+      />
+      <section className="space-y-4 pt-6">
+        <SectionHeading title="APIs" description="API routes for Products" />
+        <ApiList entityName="products" entityNameId="productId" />
+      </section>
     </>
   );
 };

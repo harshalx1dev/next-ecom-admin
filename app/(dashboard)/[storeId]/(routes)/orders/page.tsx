@@ -27,17 +27,15 @@ const OrdersPage = async ({
       address,
       isPaid,
       products: orderItems.map(item => item.product!.name).join(', '),
-      totalPrice: priceFormatter.format(orderItems.reduce((total, item) => total + Number(item.product!.price), 0)),
-      createdAt: format(createdAt, "MMMM do, yyyy"),
+      totalPrice: priceFormatter.format(orderItems.reduce((total, item) => total + Number(item.product!.price) * Number(item.quantity), 0)),
+      createdAt: format(createdAt, "MMM d, yyyy"),
     })
   );
 
   return (
-    <div className="flex-col">
-      <div className="flex-1 space-y-4 p-8 pt-6">
+    <div className="stagger space-y-6 pt-2">
         <OrderClient orders={formattedOrders} />
       </div>
-    </div>
   );
 };
 

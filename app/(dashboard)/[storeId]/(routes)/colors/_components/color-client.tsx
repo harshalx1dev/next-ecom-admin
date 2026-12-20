@@ -1,9 +1,8 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { Heading } from "@/components/ui/heading";
-import { Separator } from "@/components/ui/separator";
-import { Plus } from "lucide-react";
+import { Heading, SectionHeading } from "@/components/ui/heading";
+import { Palette, Plus } from "lucide-react";
 import { useParams } from "next/navigation";
 import useRouter from "@/hooks/use-router";
 import { ColorColumn, columns } from "./columns";
@@ -20,26 +19,39 @@ export const ColorClient = ({
 
   if (!colors) colors = [];
 
+  const addNew = () => router.push(`/${params.storeId}/colors/new`);
+
   return (
     <>
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-end justify-between gap-4">
         <Heading
           title={`Colors (${colors.length})`}
           description="Manage colors for your store"
         />
-        <Button
-          className="cursor-pointer"
-          onClick={() => router.push(`/${params.storeId}/colors/new`)}
-        >
-          <Plus className="mr-2 h-4 w-4" />
-          Add New
+        <Button onClick={addNew}>
+          <Plus />
+          Add new
         </Button>
       </div>
-      <Separator />
-      <DataTable columns={columns} data={colors} searchKey="name" />
-      <Heading title="APIs" description="API Routes for Colors" />
-      <Separator />
-      <ApiList entityName="colors" entityNameId="colorId" />
+      <DataTable
+        columns={columns}
+        data={colors}
+        searchKey="name"
+        searchPlaceholder="Search colors"
+        emptyIcon={<Palette />}
+        emptyTitle="No colors yet"
+        emptyDescription="Add the colors your products come in. Each one has a name and a hex value."
+        emptyAction={
+          <Button onClick={addNew}>
+            <Plus />
+            Add color
+          </Button>
+        }
+      />
+      <section className="space-y-4 pt-6">
+        <SectionHeading title="APIs" description="API routes for Colors" />
+        <ApiList entityName="colors" entityNameId="colorId" />
+      </section>
     </>
   );
 };

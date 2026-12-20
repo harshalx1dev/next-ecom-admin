@@ -1,11 +1,10 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { Heading } from "@/components/ui/heading";
-import { Separator } from "@/components/ui/separator";
-import { Plus } from "lucide-react";
-import useRouter from "@/hooks/use-router";
+import { Heading, SectionHeading } from "@/components/ui/heading";
+import { Shapes, Plus } from "lucide-react";
 import { useParams } from "next/navigation";
+import useRouter from "@/hooks/use-router";
 import { CategoryColumn, columns } from "./columns";
 import { DataTable } from "@/components/ui/data-table";
 import { ApiList } from "@/components/ui/api-list";
@@ -20,26 +19,39 @@ export const CategoryClient = ({
 
   if (!categories) categories = [];
 
+  const addNew = () => router.push(`/${params.storeId}/categories/new`);
+
   return (
     <>
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-end justify-between gap-4">
         <Heading
           title={`Categories (${categories.length})`}
           description="Manage categories for your store"
         />
-        <Button
-          className="cursor-pointer"
-          onClick={() => router.push(`/${params.storeId}/categories/new`)}
-        >
-          <Plus className="mr-2 h-4 w-4" />
-          Add New
+        <Button onClick={addNew}>
+          <Plus />
+          Add new
         </Button>
       </div>
-      <Separator />
-      <DataTable columns={columns} data={categories} searchKey="name" />
-      <Heading title="APIs" description="API Routes for Categories" />
-      <Separator />
-      <ApiList entityName="categories" entityNameId="categoryId" />
+      <DataTable
+        columns={columns}
+        data={categories}
+        searchKey="name"
+        searchPlaceholder="Search categories"
+        emptyIcon={<Shapes />}
+        emptyTitle="No categories yet"
+        emptyDescription="Categories group your products so shoppers can browse them. Each one uses a billboard."
+        emptyAction={
+          <Button onClick={addNew}>
+            <Plus />
+            Add category
+          </Button>
+        }
+      />
+      <section className="space-y-4 pt-6">
+        <SectionHeading title="APIs" description="API routes for Categories" />
+        <ApiList entityName="categories" entityNameId="categoryId" />
+      </section>
     </>
   );
 };

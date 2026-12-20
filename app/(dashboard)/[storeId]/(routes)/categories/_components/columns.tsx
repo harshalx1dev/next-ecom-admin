@@ -14,6 +14,7 @@ export const columns: ColumnDef<CategoryColumn>[] = [
   {
     accessorKey: "name",
     header: "Name",
+    cell: ({ row }) => <span className="font-medium">{row.original.name}</span>,
   },
   {
     accessorKey: "billboardLabel",
@@ -23,9 +24,14 @@ export const columns: ColumnDef<CategoryColumn>[] = [
   {
     accessorKey: "createdAt",
     header: "Date",
+    meta: { mono: true },
   },
   {
     id: "actions",
-    cell: ({ row }) => <CellAction data={row.original} />
+    cell: ({ row }) => (
+      <div className="flex justify-end">
+        <CellAction data={row.original} />
+      </div>
+    )
   }
 ]

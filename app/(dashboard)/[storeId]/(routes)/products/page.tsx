@@ -30,16 +30,14 @@ const ProductsPage = async ({
       category: category!.name,
       size: size!.name,
       color: color!.value,
-      createdAt: format(createdAt, "MMMM do, yyyy"),
+      createdAt: format(createdAt, "MMM d, yyyy"),
     })
   );
 
   return (
-    <div className="flex-col">
-      <div className="flex-1 space-y-4 p-8 pt-6">
+    <div className="stagger space-y-6 pt-2">
         <ProductClient products={formattedProducts} />
       </div>
-    </div>
   );
 };
 

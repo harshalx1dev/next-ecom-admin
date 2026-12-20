@@ -19,7 +19,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Separator } from "@/components/ui/separator";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Billboard, Category } from "@/lib/types";
 import axios from "axios";
@@ -137,7 +136,7 @@ export const CategoriesForm = ({ initialData, billboards }: CategoriesFormProps)
         onClose={() => setOpen(false)}
         onConfirm={deleteCategoryHandler}
       />
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-end justify-between gap-4">
         <Heading title={title} description={description} />
         {initialData ? (
           <Button
@@ -145,6 +144,7 @@ export const CategoriesForm = ({ initialData, billboards }: CategoriesFormProps)
             className="cursor-pointer"
             variant={"destructive"}
             size={"icon"}
+            aria-label="Delete"
             onClick={() => setOpen(true)}
           >
             <Trash className="w-4 h-4" />
@@ -152,14 +152,12 @@ export const CategoriesForm = ({ initialData, billboards }: CategoriesFormProps)
         ) : (
           ""
         )}
-      </div>
-      <Separator />
-      <Form {...form}>
+      </div>      <Form {...form}>
         <form
-          className="space-y-8 w-full"
+          className="w-full space-y-8"
           onSubmit={form.handleSubmit(categoriesSubmitHandler)}
         >
-          <div className="grid grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
             <FormField
               control={form.control}
               name="name"
@@ -215,7 +213,7 @@ export const CategoriesForm = ({ initialData, billboards }: CategoriesFormProps)
             />
           </div>
           <Button
-            className="ml-auto cursor-pointer"
+            className="w-full sm:w-auto"
             size={"lg"}
             type="submit"
             disabled={isPending}
@@ -223,8 +221,6 @@ export const CategoriesForm = ({ initialData, billboards }: CategoriesFormProps)
             {action}
           </Button>
         </form>
-      </Form>
-      <Separator />
-    </>
+      </Form>    </>
   );
 };

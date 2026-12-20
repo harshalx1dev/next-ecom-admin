@@ -21,15 +21,13 @@ const CategoriesPage = async ({
   }
 
   const formattedCategories: CategoryColumn[] = categories.map(
-    ({ id, name, createdAt, billboard }) => ({ id, name, billboardLabel: billboard!.label, createdAt: format(createdAt, "MMMM do, yyyy") })
+    ({ id, name, createdAt, billboard }) => ({ id, name, billboardLabel: billboard!.label, createdAt: format(createdAt, "MMM d, yyyy") })
   );
 
   return (
-    <div className="flex-col">
-      <div className="flex-1 space-y-4 p-8 pt-6">
+    <div className="stagger space-y-6 pt-2">
         <CategoryClient categories={formattedCategories} />
       </div>
-    </div>
   );
 };
 

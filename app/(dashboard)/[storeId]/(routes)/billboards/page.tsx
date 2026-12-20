@@ -21,15 +21,13 @@ const BillboardsPage = async ({
   }
 
   const formattedBillboards: BillboardColumn[] = billboards.map(
-    ({ id, label, createdAt }) => ({ id, label, createdAt: format(createdAt, "MMMM do, yyyy") })
+    ({ id, label, createdAt }) => ({ id, label, createdAt: format(createdAt, "MMM d, yyyy") })
   );
 
   return (
-    <div className="flex-col">
-      <div className="flex-1 space-y-4 p-8 pt-6">
+    <div className="stagger space-y-6 pt-2">
         <BillboardClient billboards={formattedBillboards} />
       </div>
-    </div>
   );
 };
 

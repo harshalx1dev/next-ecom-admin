@@ -21,15 +21,13 @@ const SizesPage = async ({
   }
 
   const formattedSizes: SizeColumn[] = sizes.map(
-    ({ id, name, value, createdAt }) => ({ id, name, value, createdAt: format(createdAt, "MMMM do, yyyy") })
+    ({ id, name, value, createdAt }) => ({ id, name, value, createdAt: format(createdAt, "MMM d, yyyy") })
   );
 
   return (
-    <div className="flex-col">
-      <div className="flex-1 space-y-4 p-8 pt-6">
+    <div className="stagger space-y-6 pt-2">
         <SizeClient sizes={formattedSizes} />
       </div>
-    </div>
   );
 };
 
