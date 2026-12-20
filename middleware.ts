@@ -14,10 +14,6 @@ const SESSION_API_ROUTE = `${process.env.SERVER_URL}/api/auth/session`;
 const getSession = async (request: NextRequest) => {
   const cookies = request.headers.get('cookie');
 
-  console.log('[HEADERS]', request.headers);
-  console.log('[COOKIES]', request.cookies.toString());
-  console.log('[URL]', request.nextUrl);
-
   if (!cookies) return { userId: null, status: 401 };
 
   try {
@@ -56,7 +52,6 @@ export async function middleware(request: NextRequest) {
   const session = await getSession(request);
 
   // Optional: only log for real page requests
-  console.log('SESSION CHECK:', session, pathname);
 
   if (session.status === 401) {
     const url = request.nextUrl.clone();
