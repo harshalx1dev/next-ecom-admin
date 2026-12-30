@@ -1,8 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { BrandMark } from "@/components/brand-mark";
-import { BRAND_NAME } from "@/lib/brand";
+import { BrandMark, BrandWordmark } from "@/components/brand-mark";
 import { cn } from "@/lib/utils";
 import { NavLink } from "./nav-link";
 import { NAV_ITEMS, isNavActive, navHref } from "./nav-items";
@@ -46,7 +45,7 @@ export const Rail = ({ storeId }: { storeId: string }) => {
     >
       <div className="font-display mb-2.5 flex h-12 items-center gap-3.5 px-1.5 text-lg font-bold tracking-[-0.02em] whitespace-nowrap">
         <BrandMark />
-        <span className={labelClass}>{BRAND_NAME}</span>
+        <span className={labelClass}><BrandWordmark /></span>
       </div>
       {main.map(renderItem)}
       <div className="flex-1" />

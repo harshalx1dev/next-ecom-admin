@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
-import { BrandMark } from "@/components/brand-mark";
+import { BrandMark, BrandWordmark } from "@/components/brand-mark";
 import { ThemeButton } from "@/components/shell/theme-button";
 import { buttonVariants } from "@/components/ui/button";
 import { BRAND_NAME } from "@/lib/brand";
@@ -50,7 +50,7 @@ export function LandingHeader() {
           aria-label={`${BRAND_NAME} home`}
         >
           <BrandMark className="size-8" />
-          {BRAND_NAME}
+          <BrandWordmark />
         </Link>
 
         <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">

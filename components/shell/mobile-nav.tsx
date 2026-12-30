@@ -4,8 +4,7 @@ import { useEffect, useState } from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { Menu, X } from "lucide-react";
 import { usePathname } from "next/navigation";
-import { BrandMark } from "@/components/brand-mark";
-import { BRAND_NAME } from "@/lib/brand";
+import { BrandMark, BrandWordmark } from "@/components/brand-mark";
 import { cn } from "@/lib/utils";
 import { NavLink } from "./nav-link";
 import { NAV_ITEMS, isNavActive, navHref } from "./nav-items";
@@ -41,7 +40,7 @@ export const MobileNav = ({ storeId }: { storeId: string }) => {
           <div className="flex items-center justify-between">
             <div className="font-display flex items-center gap-3 text-lg font-bold tracking-[-0.02em]">
               <BrandMark />
-              <DialogPrimitive.Title>{BRAND_NAME}</DialogPrimitive.Title>
+              <DialogPrimitive.Title><BrandWordmark /></DialogPrimitive.Title>
             </div>
             <DialogPrimitive.Close
               aria-label="Close menu"

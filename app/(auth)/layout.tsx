@@ -1,5 +1,4 @@
-import { BrandMark } from "@/components/brand-mark";
-import { BRAND_NAME } from "@/lib/brand";
+import { BrandMark, BrandWordmark } from "@/components/brand-mark";
 import { Package, ReceiptText, TrendingUp } from "lucide-react";
 
 const points = [
@@ -14,7 +13,7 @@ const AuthLayout = ({ children }: { children: React.ReactNode }) => {
       <aside className="bg-card border-line relative hidden flex-col justify-between overflow-hidden border-r p-12 min-[980px]:flex">
         <div className="font-display flex items-center gap-3 text-xl font-bold tracking-[-0.02em]">
           <BrandMark className="size-9" />
-          {BRAND_NAME}
+          <BrandWordmark />
         </div>
 
         <div className="relative z-10 pb-36">
@@ -64,7 +63,7 @@ const AuthLayout = ({ children }: { children: React.ReactNode }) => {
       <main className="flex flex-col items-center justify-center px-5 py-10">
         <div className="font-display mb-8 flex items-center gap-3 text-xl font-bold tracking-[-0.02em] min-[980px]:hidden">
           <BrandMark className="size-9" />
-          {BRAND_NAME}
+          <BrandWordmark />
         </div>
         {children}
       </main>
