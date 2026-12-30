@@ -16,7 +16,7 @@ import {
   Store,
   SunMoon,
 } from "lucide-react";
-import { BrandMark } from "@/components/brand-mark";
+import { BrandMark, BrandWordmark } from "@/components/brand-mark";
 import { LandingEffects } from "@/components/landing/landing-effects";
 import { LandingHeader } from "@/components/landing/landing-header";
 import { ThemedShot, type ShotSpec } from "@/components/landing/themed-shot";
@@ -65,7 +65,7 @@ const SHOTS = {
     name: "overview",
     width: 1600,
     height: 1180,
-    alt: "The Shopwright overview screen for a sample store: a headline with total revenue and sales, a monthly revenue chart, top products, products in stock and orders paid versus awaiting payment. Sample data.",
+    alt: "The Weavery overview screen for a sample store: a headline with total revenue and sales, a monthly revenue chart, top products, products in stock and orders paid versus awaiting payment. Sample data.",
   },
   products: {
     name: "products",
@@ -667,7 +667,7 @@ export default function LandingPage() {
           <div>
             <div className="font-display flex items-center gap-2.5 text-lg font-bold tracking-[-0.02em]">
               <BrandMark className="size-7" />
-              {BRAND_NAME}
+              <BrandWordmark />
             </div>
             <p className="text-muted-foreground mt-2 text-sm">
               &copy; {year} {BRAND_NAME}. Screens on this page show sample data.
