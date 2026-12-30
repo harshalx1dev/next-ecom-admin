@@ -6,6 +6,9 @@ import { ImagePlus, Trash } from "lucide-react";
 import Image from "next/image";
 import { CldUploadWidget } from "next-cloudinary";
 
+// Uploads are signed by the API only once a Cloudinary API key is configured; until then they stay unsigned.
+const signatureEndpoint = process.env.NEXT_PUBLIC_CLOUDINARY_API_KEY ? "/api/cloudinary/sign" : undefined;
+
 interface ImageUploadProps {
   disabled?: boolean;
   onChange: (value: string) => void;
@@ -64,6 +67,7 @@ export const ImageUpload = ({
       <CldUploadWidget
         onSuccess={onUpload}
         uploadPreset="next_ecom_admin_preset"
+        signatureEndpoint={signatureEndpoint}
       >
         {({ open }) => {
           const onClick = () => {
