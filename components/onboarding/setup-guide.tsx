@@ -19,7 +19,7 @@ const steps: { id: SetupStep; todo: string; done: string; path: string }[] = [
   { id: "product", todo: "Add a product", done: "Product added", path: "products" },
 ];
 
-const STOREFRONT_URL = (process.env.NEXT_PUBLIC_STOREFRONT_URL || "https://shop.harshalx1.dev").replace(/\/+$/, "");
+const STOREFRONT_URL = (process.env.NEXT_PUBLIC_STOREFRONT_URL || "https://drape.harshalx1.dev").replace(/\/+$/, "");
 
 /** Kept in this browser only. */
 interface Saved {
