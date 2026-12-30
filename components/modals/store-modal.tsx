@@ -11,6 +11,7 @@ import { Input } from "../ui/input";
 import { useTransition } from "react";
 import axios from "axios";
 import toast from "react-hot-toast";
+import { errorMessage } from "@/lib/utils";
 
 const StoreFormSchema = zod.object({
   name: zod.string().min(1)
@@ -48,7 +49,7 @@ export const StoreModal = () => {
         window.location.assign(`/${storeData.id}`)
       } catch (error) {
         console.log('STORE_MODAL', error);
-        toast.error('Something went wrong!')
+        toast.error(errorMessage(error))
       }
     })
   }

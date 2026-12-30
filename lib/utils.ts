@@ -19,6 +19,10 @@ export const genericResponse = ({ success, data = null, message, status, error =
   }, { status })
 }
 
+/** The API's own explanation of a failed request (a 409 or 400 says what to fix), else a generic line. */
+export const errorMessage = (error: unknown) =>
+  (axios.isAxiosError<{ message?: string }>(error) && error.response?.data?.message) || "Something went wrong!";
+
 export const priceFormatter = new Intl.NumberFormat("en-in", {
   style: "currency",
   currency: "USD"

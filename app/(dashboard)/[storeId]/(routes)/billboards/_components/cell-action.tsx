@@ -16,6 +16,7 @@ import useRouter from "@/hooks/use-router";
 import { useState, useTransition } from "react";
 import axios from "axios";
 import { AlertModal } from "@/components/modals/alert-modal";
+import { errorMessage } from "@/lib/utils";
 
 interface CellActionProps {
   data: BillboardColumn;
@@ -62,7 +63,7 @@ export const CellAction = ({ data }: CellActionProps) => {
         toast.success("Billboard deleted successfully!");
       } catch (error) {
         console.log("BILLBOARD_FORM_DELETE", error);
-        toast.error("Something went wrong!");
+        toast.error(errorMessage(error));
       }
     });
   };

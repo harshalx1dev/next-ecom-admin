@@ -23,6 +23,7 @@ import { useState, useTransition } from "react";
 import { useForm } from "react-hook-form";
 import toast from "react-hot-toast";
 import * as zod from "zod";
+import { errorMessage } from "@/lib/utils";
 
 interface BillboardsFormProps {
   initialData: Billboard | null;
@@ -89,7 +90,7 @@ export const BillboardsForm = ({ initialData }: BillboardsFormProps) => {
         navRouter.push(`/${params.storeId}/billboards`);
       } catch (error) {
         console.log("BILLBOARD_FORM_SUBMIT", error);
-        toast.error("Something went wrong!");
+        toast.error(errorMessage(error));
       }
     });
   };
@@ -117,7 +118,7 @@ export const BillboardsForm = ({ initialData }: BillboardsFormProps) => {
         navRouter.push(`/${params.storeId}/billboards`);
       } catch (error) {
         console.log("BILLBOARD_FORM_DELETE", error);
-        toast.error("Something went wrong!");
+        toast.error(errorMessage(error));
       }
     });
   };

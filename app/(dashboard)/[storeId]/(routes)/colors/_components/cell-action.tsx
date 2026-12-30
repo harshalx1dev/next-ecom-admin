@@ -16,6 +16,7 @@ import { useParams } from "next/navigation";
 import { useState, useTransition } from "react";
 import axios from "axios";
 import { AlertModal } from "@/components/modals/alert-modal";
+import { errorMessage } from "@/lib/utils";
 
 interface CellActionProps {
   data: ColorColumn;
@@ -62,7 +63,7 @@ export const CellAction = ({ data }: CellActionProps) => {
         toast.success("Color deleted successfully!");
       } catch (error) {
         console.log("COLOR_FORM_DELETE", error);
-        toast.error("Something went wrong!");
+        toast.error(errorMessage(error));
       }
     });
   };

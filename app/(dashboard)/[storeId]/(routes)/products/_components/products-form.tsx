@@ -33,6 +33,7 @@ import { useState, useTransition } from "react";
 import { useFieldArray, useForm } from "react-hook-form";
 import toast from "react-hot-toast";
 import * as zod from "zod";
+import { errorMessage } from "@/lib/utils";
 
 type ProductWithImages = Product & {
   images: Image[];
@@ -164,7 +165,7 @@ export const ProductsForm = ({
         navRouter.push(`/${params.storeId}/products`);
       } catch (error) {
         console.log("PRODUCT_FORM_SUBMIT", error);
-        toast.error("Something went wrong!");
+        toast.error(errorMessage(error));
       }
     });
   };
@@ -194,7 +195,7 @@ export const ProductsForm = ({
         navRouter.push(`/${params.storeId}/products`);
       } catch (error) {
         console.log("PRODUCT_FORM_DELETE", error);
-        toast.error("Something went wrong!");
+        toast.error(errorMessage(error));
       }
     });
   };

@@ -29,6 +29,7 @@ import { useState, useTransition } from "react";
 import { useForm } from "react-hook-form";
 import toast from "react-hot-toast";
 import * as zod from "zod";
+import { errorMessage } from "@/lib/utils";
 
 interface SizesFormProps {
   initialData: Size | null;
@@ -95,7 +96,7 @@ export const SizesForm = ({ initialData, categories }: SizesFormProps) => {
         navRouter.push(`/${params.storeId}/sizes`);
       } catch (error) {
         console.log("SIZE_FORM_SUBMIT", error);
-        toast.error("Something went wrong!");
+        toast.error(errorMessage(error));
       }
     });
   };
@@ -125,7 +126,7 @@ export const SizesForm = ({ initialData, categories }: SizesFormProps) => {
         navRouter.push(`/${params.storeId}/sizes`);
       } catch (error) {
         console.log("SIZe_FORM_DELETE", error);
-        toast.error("Something went wrong!");
+        toast.error(errorMessage(error));
       }
     });
   };

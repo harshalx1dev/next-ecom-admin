@@ -29,6 +29,7 @@ import { useState, useTransition } from "react";
 import { useForm } from "react-hook-form";
 import toast from "react-hot-toast";
 import * as zod from "zod";
+import { errorMessage } from "@/lib/utils";
 
 interface CategoriesFormProps {
   initialData: Category | null;
@@ -93,7 +94,7 @@ export const CategoriesForm = ({ initialData, billboards }: CategoriesFormProps)
         navRouter.push(`/${params.storeId}/categories`);
       } catch (error) {
         console.log("CATEGORY_FORM_SUBMIT", error);
-        toast.error("Something went wrong!");
+        toast.error(errorMessage(error));
       }
     });
   };
@@ -123,7 +124,7 @@ export const CategoriesForm = ({ initialData, billboards }: CategoriesFormProps)
         navRouter.push(`/${params.storeId}/categories`);
       } catch (error) {
         console.log("CATEGORY_FORM_DELETE", error);
-        toast.error("Something went wrong!");
+        toast.error(errorMessage(error));
       }
     });
   };

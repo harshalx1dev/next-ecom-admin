@@ -23,6 +23,7 @@ import { useState, useTransition } from "react";
 import { useForm } from "react-hook-form";
 import toast from "react-hot-toast";
 import * as zod from "zod";
+import { errorMessage } from "@/lib/utils";
 
 interface SettingsFormProps {
   initialData: Store;
@@ -70,7 +71,7 @@ export const SettingsForm = ({ initialData }: SettingsFormProps) => {
         navRouter.refresh();
       } catch (error) {
         console.log("SETTINGS_FORM_STORE_UPDATE", error);
-        toast.error("Something went wrong!");
+        toast.error(errorMessage(error));
       }
     });
   };
@@ -98,7 +99,7 @@ export const SettingsForm = ({ initialData }: SettingsFormProps) => {
         navRouter.push('/');
       } catch (error) {
         console.log("SETTINGS_FORM_STORE_DELETE", error);
-        toast.error("Something went wrong!");
+        toast.error(errorMessage(error));
       }
     })
   }
