@@ -14,7 +14,8 @@ const ProductsPage = async ({
   let products: Product[] = [];
   
   try {
-    const { data } = await fetchAxios<ResponseBody<Product[]>>('get', `/api/${storeId}/products`);
+    // Signed in as the owner, so archived products come too. The public list leaves them out.
+    const { data } = await fetchAxios<ResponseBody<Product[]>>('get', `/api/${storeId}/products?includeArchived=true`);
     if (data.data?.length) products = data.data;
   } catch (error) {
     console.error('[ERROR] [PRODUCTS_PAGE]', error);

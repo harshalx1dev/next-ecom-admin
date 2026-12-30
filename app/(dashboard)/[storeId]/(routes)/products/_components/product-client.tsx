@@ -2,7 +2,7 @@
 
 import { Button } from "@/components/ui/button";
 import { Heading, SectionHeading } from "@/components/ui/heading";
-import { Package, Plus, Star, StarOff } from "lucide-react";
+import { Archive, ArchiveRestore, Package, Plus, Star, StarOff } from "lucide-react";
 import { useParams } from "next/navigation";
 import useRouter from "@/hooks/use-router";
 import { ProductColumn, columns, stockOptions } from "./columns";
@@ -44,7 +44,6 @@ export const ProductClient = ({
         .map(([name]) => ({ value: name, label: name }))
         .sort((a, b) => a.label.localeCompare(b.label)),
     },
-    // The API currently leaves archived products out of the list, so this only shows if it starts sending them.
     ...(archived > 0
       ? [
           {
@@ -74,6 +73,8 @@ export const ProductClient = ({
   // PATCH changes only the fields it is sent, so images and variants stay as they are.
   const setFeatured = (row: ProductColumn, isFeatured: boolean) =>
     sendItemRequest("patch", `${productsUrl}/${row.id}`, { isFeatured });
+  const setArchived = (row: ProductColumn, isArchived: boolean) =>
+    sendItemRequest("patch", `${productsUrl}/${row.id}`, { isArchived });
   const bulkActions: BulkAction<ProductColumn>[] = [
     {
       id: "feature",
@@ -92,6 +93,24 @@ export const ProductClient = ({
       done: "unfeatured",
       appliesTo: (row) => row.isFeatured,
       run: (row) => setFeatured(row, false),
+    },
+    {
+      id: "archive",
+      label: "Archive",
+      icon: <Archive />,
+      doing: "Archiving",
+      done: "archived",
+      appliesTo: (row) => !row.isArchived,
+      run: (row) => setArchived(row, true),
+    },
+    {
+      id: "unarchive",
+      label: "Unarchive",
+      icon: <ArchiveRestore />,
+      doing: "Unarchiving",
+      done: "unarchived",
+      appliesTo: (row) => row.isArchived,
+      run: (row) => setArchived(row, false),
     },
     deleteAction<ProductColumn>(productsUrl),
   ];
