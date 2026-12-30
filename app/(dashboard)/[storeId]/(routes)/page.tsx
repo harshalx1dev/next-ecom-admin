@@ -5,7 +5,9 @@ import { getGraphRevenue } from "@/actions/get-graph-revenue";
 import { getOrders } from "@/actions/get-orders";
 import { getProducts } from "@/actions/get-products";
 import { getSalesCount } from "@/actions/get-sales-count";
+import { getSetupProgress } from "@/actions/get-setup-progress";
 import { getTotalRevenue } from "@/actions/get-total-revenue";
+import { SetupGuide } from "@/components/onboarding/setup-guide";
 import { CountUp } from "@/components/overview/count-up";
 import { RevenueChart } from "@/components/overview/revenue-chart";
 import { BarRow, Tile } from "@/components/overview/tile";
@@ -19,14 +21,14 @@ interface DashboardPageProps {
   params: Promise<{ storeId: string }>;
 }
 
-const getStoreName = async (storeId: string) => {
+const getStore = async (storeId: string) => {
   try {
     const { data } = await fetchAxios<ResponseBody<Store>>('get', `/api/stores/${storeId}`);
-    if (data.data) return data.data.name;
+    if (data.data) return data.data;
   } catch (error) {
     console.error('[ERROR] [DASHBOARD_PAGE_STORE]', error);
   }
-  return "Your store";
+  return null;
 };
 
 const percent = (part: number, whole: number) => (whole > 0 ? (part / whole) * 100 : 0);
@@ -34,15 +36,17 @@ const percent = (part: number, whole: number) => (whole > 0 ? (part / whole) * 1
 const DashboardPage = async ({ params }: DashboardPageProps) => {
   const { storeId } = await params;
 
-  const [storeName, totalRevenue, salesCount, graphRevenue, orders, products] =
+  const [store, totalRevenue, salesCount, graphRevenue, orders, products, setup] =
     await Promise.all([
-      getStoreName(storeId),
+      getStore(storeId),
       getTotalRevenue(storeId),
       getSalesCount(storeId),
       getGraphRevenue(storeId),
       getOrders(storeId),
       getProducts(storeId),
+      getSetupProgress(storeId),
     ]);
+  const storeName = store?.name ?? "Your store";
 
   const sales = Number(salesCount ?? 0);
   const year = new Date().getFullYear();
@@ -103,6 +107,9 @@ const DashboardPage = async ({ params }: DashboardPageProps) => {
 
   return (
     <div className="pt-2">
+      {setup && (
+        <SetupGuide storeId={storeId} storeSlug={store?.slug} done={{ ...setup, product: products.length > 0 }} />
+      )}
       <h1
         className="rise font-display max-w-[20ch] text-[clamp(2rem,4.6vw,3.9rem)] leading-[1.06] font-semibold tracking-[-0.035em] text-balance"
         style={{ "--i": 0 } as React.CSSProperties}

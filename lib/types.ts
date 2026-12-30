@@ -56,6 +56,8 @@ export interface Store {
     id: string;
     name: string;
     userId: string;
+    /** Storefront address: /{slug}. Null only on stores from before slugs. */
+    slug?: string | null;
     createdAt: Date;
     updatedAt: Date;
 }
