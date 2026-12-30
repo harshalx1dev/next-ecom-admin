@@ -8,6 +8,7 @@ import useRouter from "@/hooks/use-router";
 import { ColorColumn, columns } from "./columns";
 import { DataTable } from "@/components/ui/data-table";
 import { ApiList } from "@/components/ui/api-list";
+import { deleteAction } from "@/components/ui/bulk-actions";
 
 export const ColorClient = ({
   colors,
@@ -37,6 +38,9 @@ export const ColorClient = ({
         columns={columns}
         data={colors}
         searchKey="name"
+        itemName={{ one: "color", many: "colors" }}
+        rowLabel={(row) => row.name}
+        bulkActions={[deleteAction<ColorColumn>(`/api/${params.storeId}/colors`)]}
         searchPlaceholder="Search colors"
         emptyIcon={<Palette />}
         emptyTitle="No colors yet"

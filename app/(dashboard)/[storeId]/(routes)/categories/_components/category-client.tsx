@@ -8,6 +8,7 @@ import useRouter from "@/hooks/use-router";
 import { CategoryColumn, columns } from "./columns";
 import { DataTable } from "@/components/ui/data-table";
 import { ApiList } from "@/components/ui/api-list";
+import { deleteAction } from "@/components/ui/bulk-actions";
 
 export const CategoryClient = ({
   categories,
@@ -37,6 +38,9 @@ export const CategoryClient = ({
         columns={columns}
         data={categories}
         searchKey="name"
+        itemName={{ one: "category", many: "categories" }}
+        rowLabel={(row) => row.name}
+        bulkActions={[deleteAction<CategoryColumn>(`/api/${params.storeId}/categories`)]}
         searchPlaceholder="Search categories"
         emptyIcon={<Shapes />}
         emptyTitle="No categories yet"

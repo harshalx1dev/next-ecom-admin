@@ -3,6 +3,7 @@
 import { ColumnDef } from "@tanstack/react-table";
 import { CellAction } from "./cell-action";
 import { StatusChip } from "@/components/ui/status-chip";
+import { matchesValue } from "@/components/ui/data-table";
 
 export type ProductColumn = {
   id: string;
@@ -17,6 +18,24 @@ export type ProductColumn = {
   totalStock: number | null;
   lowStock: boolean;
   createdAt: string;
+  priceValue: number;
+  createdAtTime: number;
+};
+
+export const stockOptions = [
+  { value: "in", label: "In stock" },
+  { value: "low", label: "Low stock" },
+  { value: "out", label: "Out of stock" },
+  { value: "untracked", label: "Not tracked" },
+];
+
+/** "In stock" includes low stock: a low item can still be bought. */
+const matchesStock = ({ totalStock, lowStock }: ProductColumn, state: string) => {
+  if (state === "untracked") return totalStock === null;
+  if (totalStock === null) return false;
+  if (state === "out") return totalStock === 0;
+  if (state === "low") return totalStock > 0 && lowStock;
+  return totalStock > 0;
 };
 
 export const columns: ColumnDef<ProductColumn>[] = [
@@ -28,6 +47,7 @@ export const columns: ColumnDef<ProductColumn>[] = [
   {
     accessorKey: "isArchived",
     header: "Status",
+    filterFn: matchesValue,
     cell: ({ row }) =>
       row.original.isArchived ? (
         <StatusChip tone="neutral">Archived</StatusChip>
@@ -38,6 +58,7 @@ export const columns: ColumnDef<ProductColumn>[] = [
   {
     accessorKey: "isFeatured",
     header: "Featured",
+    filterFn: matchesValue,
     cell: ({ row }) =>
       row.original.isFeatured ? (
         <StatusChip tone="accent">Featured</StatusChip>
@@ -46,13 +67,17 @@ export const columns: ColumnDef<ProductColumn>[] = [
       ),
   },
   {
-    accessorKey: "price",
+    id: "price",
+    accessorFn: (row) => row.priceValue,
     header: "Price",
+    cell: ({ row }) => row.original.price,
+    sortingFn: "basic",
     meta: { mono: true, align: "right" },
   },
   {
     accessorKey: "category",
     header: "Category",
+    filterFn: matchesValue,
   },
   {
     accessorKey: "size",
@@ -62,6 +87,7 @@ export const columns: ColumnDef<ProductColumn>[] = [
   {
     accessorKey: "color",
     header: "Color",
+    enableSorting: false,
     cell: ({ row }) => (
       <div className="flex items-center gap-x-2.5">
         <span
@@ -74,8 +100,14 @@ export const columns: ColumnDef<ProductColumn>[] = [
     ),
   },
   {
-    accessorKey: "totalStock",
+    id: "totalStock",
+    // Untracked products have no number to compare, so they stay last in both directions.
+    accessorFn: (row) => row.totalStock ?? undefined,
     header: "Stock",
+    sortingFn: "basic",
+    sortUndefined: "last",
+    sortDescFirst: false,
+    filterFn: (row, _columnId, value: string) => matchesStock(row.original, value),
     cell: ({ row }) => {
       const { totalStock, lowStock } = row.original;
       if (totalStock === null) {
@@ -98,8 +130,11 @@ export const columns: ColumnDef<ProductColumn>[] = [
     },
   },
   {
-    accessorKey: "createdAt",
+    id: "createdAt",
+    accessorFn: (row) => row.createdAtTime,
     header: "Date",
+    cell: ({ row }) => row.original.createdAt,
+    sortingFn: "basic",
     meta: { mono: true },
   },
   {

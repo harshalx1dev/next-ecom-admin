@@ -7,6 +7,7 @@ export type BillboardColumn = {
   id: string;
   label: string;
   createdAt: string;
+  createdAtTime: number;
 }
 
 export const columns: ColumnDef<BillboardColumn>[] = [
@@ -16,8 +17,11 @@ export const columns: ColumnDef<BillboardColumn>[] = [
     cell: ({ row }) => <span className="font-medium">{row.original.label}</span>,
   },
   {
-    accessorKey: "createdAt",
+    id: "createdAt",
+    accessorFn: (row) => row.createdAtTime,
     header: "Date",
+    cell: ({ row }) => row.original.createdAt,
+    sortingFn: "basic",
     meta: { mono: true },
   },
   {

@@ -8,9 +8,18 @@ interface AlertModalProps {
   loading: boolean;
   onConfirm: () => void;
   onClose: () => void;
+  title?: string;
+  confirmLabel?: string;
 }
 
-export const AlertModal = ({ loading, onClose, onConfirm, open }: AlertModalProps) => {
+export const AlertModal = ({
+  loading,
+  onClose,
+  onConfirm,
+  open,
+  title = "Are you sure?",
+  confirmLabel = "Delete",
+}: AlertModalProps) => {
   const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
@@ -20,7 +29,7 @@ export const AlertModal = ({ loading, onClose, onConfirm, open }: AlertModalProp
   if (!isMounted) return null;
 
   return (
-    <Modal title="Are you sure?" description="This action cannot be reversed" onClose={onClose} isOpen={open}>
+    <Modal title={title} description="This action cannot be reversed" onClose={onClose} isOpen={open}>
       <div className="flex flex-col gap-6">
         <div className="bg-destructive/10 text-destructive flex items-start gap-3 rounded-2xl p-4 text-sm">
           <Trash2 className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
@@ -30,7 +39,7 @@ export const AlertModal = ({ loading, onClose, onConfirm, open }: AlertModalProp
           <Button disabled={loading} variant={'outline'} onClick={onClose}>Cancel</Button>
           <Button disabled={loading} variant={'destructive'} onClick={onConfirm}>
             {loading && <Loader2 className="animate-spin" aria-hidden="true" />}
-            Delete
+            {confirmLabel}
           </Button>
         </div>
       </div>

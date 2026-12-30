@@ -31,9 +31,9 @@ const useRouter = () => {
   }
 
 
+  // No progress bar here: it is only cleared when the pathname changes, which a refresh never does.
   const refresh = () => {
-    setLoading(true);
-    router.refresh() 
+    router.refresh();
   }
 
   return { back, forward, refresh, replace, push, prefetch };

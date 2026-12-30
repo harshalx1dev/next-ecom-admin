@@ -8,6 +8,7 @@ export type SizeColumn = {
   name: string;
   value: string;
   createdAt: string;
+  createdAtTime: number;
 }
 
 export const columns: ColumnDef<SizeColumn>[] = [
@@ -22,8 +23,11 @@ export const columns: ColumnDef<SizeColumn>[] = [
     meta: { mono: true },
   },
   {
-    accessorKey: "createdAt",
+    id: "createdAt",
+    accessorFn: (row) => row.createdAtTime,
     header: "Date",
+    cell: ({ row }) => row.original.createdAt,
+    sortingFn: "basic",
     meta: { mono: true },
   },
   {

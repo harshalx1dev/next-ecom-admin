@@ -34,6 +34,7 @@ const OrdersPage = async ({
       totalPrice: priceFormatter.format(orderItems.reduce((total, item) => total + Number(item.unitPrice ?? item.product!.price) * Number(item.quantity), 0)),
       total: orderItems.reduce((total, item) => total + Number(item.unitPrice ?? item.product!.price) * Number(item.quantity), 0),
       createdAt: format(createdAt, "MMM d, yyyy"),
+      createdAtTime: new Date(createdAt).getTime(),
     })
   );
 

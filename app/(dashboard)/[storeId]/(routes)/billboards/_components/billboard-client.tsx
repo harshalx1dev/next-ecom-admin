@@ -8,6 +8,7 @@ import useRouter from "@/hooks/use-router";
 import { BillboardColumn, columns } from "./columns";
 import { DataTable } from "@/components/ui/data-table";
 import { ApiList } from "@/components/ui/api-list";
+import { deleteAction } from "@/components/ui/bulk-actions";
 
 export const BillboardClient = ({
   billboards,
@@ -37,6 +38,9 @@ export const BillboardClient = ({
         columns={columns}
         data={billboards}
         searchKey="label"
+        itemName={{ one: "billboard", many: "billboards" }}
+        rowLabel={(row) => row.label}
+        bulkActions={[deleteAction<BillboardColumn>(`/api/${params.storeId}/billboards`)]}
         searchPlaceholder="Search billboards"
         emptyIcon={<GalleryHorizontalEnd />}
         emptyTitle="No billboards yet"

@@ -21,7 +21,7 @@ const BillboardsPage = async ({
   }
 
   const formattedBillboards: BillboardColumn[] = billboards.map(
-    ({ id, label, createdAt }) => ({ id, label, createdAt: format(createdAt, "MMM d, yyyy") })
+    ({ id, label, createdAt }) => ({ id, label, createdAt: format(createdAt, "MMM d, yyyy"), createdAtTime: new Date(createdAt).getTime() })
   );
 
   return (

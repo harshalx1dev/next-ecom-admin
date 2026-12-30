@@ -8,6 +8,7 @@ export type ColorColumn = {
   name: string;
   value: string;
   createdAt: string;
+  createdAtTime: number;
 };
 
 export const columns: ColumnDef<ColorColumn>[] = [
@@ -19,6 +20,7 @@ export const columns: ColumnDef<ColorColumn>[] = [
   {
     accessorKey: "value",
     header: "Value",
+    enableSorting: false,
     cell: ({ row }) => {
       return (
         <div className="flex items-center gap-x-2.5">
@@ -33,8 +35,11 @@ export const columns: ColumnDef<ColorColumn>[] = [
     },
   },
   {
-    accessorKey: "createdAt",
+    id: "createdAt",
+    accessorFn: (row) => row.createdAtTime,
     header: "Date",
+    cell: ({ row }) => row.original.createdAt,
+    sortingFn: "basic",
     meta: { mono: true },
   },
   {

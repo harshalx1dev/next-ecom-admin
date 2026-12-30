@@ -2,11 +2,12 @@
 
 import { Button } from "@/components/ui/button";
 import { Heading, SectionHeading } from "@/components/ui/heading";
-import { Package, Plus } from "lucide-react";
+import { Package, Plus, Star, StarOff } from "lucide-react";
 import { useParams } from "next/navigation";
 import useRouter from "@/hooks/use-router";
-import { ProductColumn, columns } from "./columns";
-import { DataTable } from "@/components/ui/data-table";
+import { ProductColumn, columns, stockOptions } from "./columns";
+import { DataTable, TableFilter } from "@/components/ui/data-table";
+import { BulkAction, deleteAction, sendItemRequest } from "@/components/ui/bulk-actions";
 import { ApiList } from "@/components/ui/api-list";
 import { BarRow, PageWithAside, ShortcutLink, SideCard, StatRow } from "@/components/ui/side-panel";
 
@@ -33,6 +34,67 @@ export const ProductClient = ({
   ).sort((a, b) => b[1] - a[1]);
   const maxCount = byCategory[0]?.[1] ?? 0;
   const base = `/${params.storeId}`;
+
+  const filters: TableFilter[] = [
+    {
+      columnId: "category",
+      label: "Category",
+      allLabel: "All categories",
+      options: byCategory
+        .map(([name]) => ({ value: name, label: name }))
+        .sort((a, b) => a.label.localeCompare(b.label)),
+    },
+    // The API currently leaves archived products out of the list, so this only shows if it starts sending them.
+    ...(archived > 0
+      ? [
+          {
+            columnId: "isArchived",
+            label: "Status",
+            allLabel: "Any status",
+            options: [
+              { value: "false", label: "Active" },
+              { value: "true", label: "Archived" },
+            ],
+          },
+        ]
+      : []),
+    {
+      columnId: "isFeatured",
+      label: "Featured",
+      allLabel: "Featured or not",
+      options: [
+        { value: "true", label: "Featured" },
+        { value: "false", label: "Not featured" },
+      ],
+    },
+    { columnId: "totalStock", label: "Stock", allLabel: "Any stock", options: stockOptions },
+  ];
+
+  const productsUrl = `/api/${params.storeId}/products`;
+  // PATCH changes only the fields it is sent, so images and variants stay as they are.
+  const setFeatured = (row: ProductColumn, isFeatured: boolean) =>
+    sendItemRequest("patch", `${productsUrl}/${row.id}`, { isFeatured });
+  const bulkActions: BulkAction<ProductColumn>[] = [
+    {
+      id: "feature",
+      label: "Feature",
+      icon: <Star />,
+      doing: "Featuring",
+      done: "featured",
+      appliesTo: (row) => !row.isFeatured,
+      run: (row) => setFeatured(row, true),
+    },
+    {
+      id: "unfeature",
+      label: "Unfeature",
+      icon: <StarOff />,
+      doing: "Unfeaturing",
+      done: "unfeatured",
+      appliesTo: (row) => row.isFeatured,
+      run: (row) => setFeatured(row, false),
+    },
+    deleteAction<ProductColumn>(productsUrl),
+  ];
 
   const aside = (
     <>
@@ -81,6 +143,11 @@ export const ProductClient = ({
         data={products}
         searchKey="name"
         searchPlaceholder="Search products"
+        filters={filters}
+        initialSorting={[{ id: "createdAt", desc: true }]}
+        bulkActions={bulkActions}
+        itemName={{ one: "product", many: "products" }}
+        rowLabel={(row) => row.name}
         emptyIcon={<Package />}
         emptyTitle="No products yet"
         emptyDescription="Add your first product to start selling. You need a category, a size and a color first."

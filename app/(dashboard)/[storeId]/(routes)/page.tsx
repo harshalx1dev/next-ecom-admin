@@ -5,7 +5,6 @@ import { getGraphRevenue } from "@/actions/get-graph-revenue";
 import { getOrders } from "@/actions/get-orders";
 import { getProducts } from "@/actions/get-products";
 import { getSalesCount } from "@/actions/get-sales-count";
-import { getStockCount } from "@/actions/get-stock-count";
 import { getTotalRevenue } from "@/actions/get-total-revenue";
 import { CountUp } from "@/components/overview/count-up";
 import { RevenueChart } from "@/components/overview/revenue-chart";
@@ -35,26 +34,24 @@ const percent = (part: number, whole: number) => (whole > 0 ? (part / whole) * 1
 const DashboardPage = async ({ params }: DashboardPageProps) => {
   const { storeId } = await params;
 
-  const [storeName, totalRevenue, salesCount, stockCount, graphRevenue, orders, products] =
+  const [storeName, totalRevenue, salesCount, graphRevenue, orders, products] =
     await Promise.all([
       getStoreName(storeId),
       getTotalRevenue(storeId),
       getSalesCount(storeId),
-      getStockCount(storeId),
       getGraphRevenue(storeId),
       getOrders(storeId),
       getProducts(storeId),
     ]);
 
   const sales = Number(salesCount ?? 0);
-  const stock = Number(stockCount ?? 0);
   const year = new Date().getFullYear();
   const hasSales = sales > 0 || totalRevenue > 0;
 
   // Orders
   const orderTotal = (order: (typeof orders)[number]) =>
     order.orderItems.reduce(
-      (sum, item) => sum + Number(item.product?.price ?? 0) * Number(item.quantity),
+      (sum, item) => sum + Number(item.unitPrice ?? item.product?.price ?? 0) * Number(item.quantity),
       0
     );
   const paidOrders = orders.filter((order) => order.isPaid);
@@ -89,11 +86,15 @@ const DashboardPage = async ({ params }: DashboardPageProps) => {
   const topProducts = [...revenueByProduct.values()].sort((a, b) => b.revenue - a.revenue).slice(0, 4);
   const topRevenue = topProducts[0]?.revenue ?? 0;
 
-  // Stock tile: products by category (not archived)
+  // Stock tile. A product with variants is in stock while any variant has some; without variants stock is not tracked.
   const activeProducts = products.filter((product) => !product.isArchived);
-  const featuredCount = activeProducts.filter((product) => product.isFeatured).length;
+  const inStock = activeProducts.filter(
+    (product) => !product.variants?.length || product.variants.some((variant) => variant.stock > 0)
+  );
+  const outOfStockCount = activeProducts.length - inStock.length;
+  const featuredCount = inStock.filter((product) => product.isFeatured).length;
   const byCategory = new Map<string, number>();
-  for (const product of activeProducts) {
+  for (const product of inStock) {
     const name = product.category?.name ?? "Uncategorised";
     byCategory.set(name, (byCategory.get(name) ?? 0) + 1);
   }
@@ -150,11 +151,13 @@ const DashboardPage = async ({ params }: DashboardPageProps) => {
 
         <Tile title="Products in stock" index={4}>
           <div className="flex items-baseline gap-2.5">
-            <b className="font-display tnum text-[44px] leading-none font-semibold tracking-[-0.04em]">{stock}</b>
+            <b className="font-display tnum text-[44px] leading-none font-semibold tracking-[-0.04em]">{inStock.length}</b>
             {featuredCount > 0 && <StatusChip tone="neutral">{featuredCount} featured</StatusChip>}
           </div>
-          <p className="text-muted-foreground mt-1.5 mb-[18px] text-sm">Not archived</p>
-          {categoryRows.length ? (
+          <p className="text-muted-foreground mt-1.5 mb-[18px] text-sm">
+            {outOfStockCount > 0 ? `${outOfStockCount} out of stock` : "None out of stock"}
+          </p>
+          {activeProducts.length ? (
             categoryRows.map(([name, count], i) => (
               <BarRow
                 key={name}

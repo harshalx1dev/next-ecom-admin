@@ -21,7 +21,7 @@ const SizesPage = async ({
   }
 
   const formattedSizes: SizeColumn[] = sizes.map(
-    ({ id, name, value, createdAt }) => ({ id, name, value, createdAt: format(createdAt, "MMM d, yyyy") })
+    ({ id, name, value, createdAt }) => ({ id, name, value, createdAt: format(createdAt, "MMM d, yyyy"), createdAtTime: new Date(createdAt).getTime() })
   );
 
   return (

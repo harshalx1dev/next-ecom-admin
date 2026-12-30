@@ -8,6 +8,7 @@ export type CategoryColumn = {
   name: string;
   billboardLabel: string;
   createdAt: string;
+  createdAtTime: number;
 }
 
 export const columns: ColumnDef<CategoryColumn>[] = [
@@ -22,8 +23,11 @@ export const columns: ColumnDef<CategoryColumn>[] = [
     cell: ({row}) => row.original.billboardLabel
   },
   {
-    accessorKey: "createdAt",
+    id: "createdAt",
+    accessorFn: (row) => row.createdAtTime,
     header: "Date",
+    cell: ({ row }) => row.original.createdAt,
+    sortingFn: "basic",
     meta: { mono: true },
   },
   {

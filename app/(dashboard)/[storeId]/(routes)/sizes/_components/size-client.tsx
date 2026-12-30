@@ -8,6 +8,7 @@ import useRouter from "@/hooks/use-router";
 import { SizeColumn, columns } from "./columns";
 import { DataTable } from "@/components/ui/data-table";
 import { ApiList } from "@/components/ui/api-list";
+import { deleteAction } from "@/components/ui/bulk-actions";
 
 export const SizeClient = ({
   sizes,
@@ -37,6 +38,9 @@ export const SizeClient = ({
         columns={columns}
         data={sizes}
         searchKey="name"
+        itemName={{ one: "size", many: "sizes" }}
+        rowLabel={(row) => row.name}
+        bulkActions={[deleteAction<SizeColumn>(`/api/${params.storeId}/sizes`)]}
         searchPlaceholder="Search sizes"
         emptyIcon={<Ruler />}
         emptyTitle="No sizes yet"

@@ -21,7 +21,7 @@ const CategoriesPage = async ({
   }
 
   const formattedCategories: CategoryColumn[] = categories.map(
-    ({ id, name, createdAt, billboard }) => ({ id, name, billboardLabel: billboard!.label, createdAt: format(createdAt, "MMM d, yyyy") })
+    ({ id, name, createdAt, billboard }) => ({ id, name, billboardLabel: billboard!.label, createdAt: format(createdAt, "MMM d, yyyy"), createdAtTime: new Date(createdAt).getTime() })
   );
 
   return (

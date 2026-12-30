@@ -35,6 +35,8 @@ const ProductsPage = async ({
         : null,
       lowStock: !!variants?.some((v) => v.stock >= 1 && v.stock <= 3),
       createdAt: format(createdAt, "MMM d, yyyy"),
+      priceValue: Number(price),
+      createdAtTime: new Date(createdAt).getTime(),
     })
   );
 

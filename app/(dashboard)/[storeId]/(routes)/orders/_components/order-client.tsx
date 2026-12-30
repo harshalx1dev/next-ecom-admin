@@ -43,6 +43,19 @@ export const OrderClient = ({ orders }: { orders: OrderColumn[] }) => {
         data={orders}
         searchKey="products"
         searchPlaceholder="Search by product"
+        // The API returns orders unsorted.
+        initialSorting={[{ id: "createdAt", desc: true }]}
+        filters={[
+          {
+            columnId: "isPaid",
+            label: "Payment",
+            allLabel: "All payments",
+            options: [
+              { value: "true", label: "Paid" },
+              { value: "false", label: "Unpaid" },
+            ],
+          },
+        ]}
         emptyIcon={<ReceiptText />}
         emptyTitle="No orders yet"
         emptyDescription="Orders show up here once a customer checks out. Until then, make sure your products are live."
