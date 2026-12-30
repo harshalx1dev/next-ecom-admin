@@ -26,7 +26,7 @@ import { BRAND_NAME } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 import "./landing.css";
 
-const LIVE_STORE_URL = "https://shop.harshalx1.dev";
+const LIVE_STORE_URL = "https://drape.harshalx1.dev";
 
 const title = "Run every store from one place";
 const description =
@@ -339,7 +339,7 @@ export default function LandingPage() {
                 className="text-muted-foreground hover:text-foreground inline-flex min-h-11 items-center gap-1.5 underline decoration-[var(--border)] underline-offset-4 transition-colors duration-200 hover:decoration-current"
               >
                 See a live store
-                <span className="num text-[13px]">shop.harshalx1.dev</span>
+                <span className="num text-[13px]">drape.harshalx1.dev</span>
                 <ExternalLink className="lp-arrow-up lp-arrow size-3.5" aria-hidden="true" />
                 <span className="sr-only">(opens in a new tab)</span>
               </a>
@@ -585,7 +585,7 @@ export default function LandingPage() {
                 >
                   See a live store
                   <ExternalLink className="lp-arrow-up lp-arrow" aria-hidden="true" />
-                  <span className="sr-only">(opens shop.harshalx1.dev in a new tab)</span>
+                  <span className="sr-only">(opens drape.harshalx1.dev in a new tab)</span>
                 </a>
               </article>
             </Reveal>
