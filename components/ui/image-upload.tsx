@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "./button";
 import { ImagePlus, Trash } from "lucide-react";
 import Image from "next/image";
@@ -16,6 +16,19 @@ interface ImageUploadProps {
   value: string[];
 }
 
+// Opens the widget as soon as its script has loaded, for the click that asked for it.
+const OpenOnce = ({ open }: { open: () => void }) => {
+  const opened = useRef(false);
+
+  useEffect(() => {
+    if (opened.current) return;
+    opened.current = true;
+    open();
+  }, [open]);
+
+  return null;
+};
+
 export const ImageUpload = ({
   disabled,
   onChange,
@@ -23,6 +36,8 @@ export const ImageUpload = ({
   value,
 }: ImageUploadProps) => {
   const [isMounted, setIsMounted] = useState(false);
+  const [requested, setRequested] = useState(false);
+  const buttonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     setIsMounted(true);
@@ -34,6 +49,13 @@ export const ImageUpload = ({
   };
 
   if (!isMounted) return null;
+
+  const button = (onClick: () => void) => (
+    <Button ref={buttonRef} type="button" disabled={disabled} variant={"secondary"} onClick={onClick}>
+      <ImagePlus className="h-4 w-4" />
+      Upload an image
+    </Button>
+  );
 
   return (
     <div>
@@ -64,29 +86,24 @@ export const ImageUpload = ({
           </div>
         ))}
       </div>
-      <CldUploadWidget
-        onSuccess={onUpload}
-        uploadPreset="next_ecom_admin_preset"
-        signatureEndpoint={signatureEndpoint}
-      >
-        {({ open }) => {
-          const onClick = () => {
-            open();
-          };
-
-          return (
-            <Button
-              type="button"
-              disabled={disabled}
-              variant={"secondary"}
-              onClick={onClick}
-            >
-              <ImagePlus className="h-4 w-4" />
-              Upload an image
-            </Button>
-          );
-        }}
-      </CldUploadWidget>
+      {/* The widget adds an iframe that steals keyboard focus, so it is mounted only once asked for. */}
+      {requested ? (
+        <CldUploadWidget
+          onSuccess={onUpload}
+          onClose={() => buttonRef.current?.focus()}
+          uploadPreset="next_ecom_admin_preset"
+          signatureEndpoint={signatureEndpoint}
+        >
+          {({ open, isLoading }) => (
+            <>
+              {!isLoading && <OpenOnce open={open} />}
+              {button(() => open())}
+            </>
+          )}
+        </CldUploadWidget>
+      ) : (
+        button(() => setRequested(true))
+      )}
     </div>
   );
 };

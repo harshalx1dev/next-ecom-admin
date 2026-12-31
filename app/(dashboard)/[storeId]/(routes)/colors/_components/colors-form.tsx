@@ -52,7 +52,7 @@ export const ColorsForm = ({ initialData }: ColorsFormProps) => {
 
   const title = initialData ? "Edit Color" : "Create Color";
   const description = initialData
-    ? "Change the label or image of the color"
+    ? "Change the name or value of the color"
     : "Add a new color";
   const toastMessage = initialData ? "Color updated." : "Color created.";
   const action = initialData ? "Save Changes" : "Create";

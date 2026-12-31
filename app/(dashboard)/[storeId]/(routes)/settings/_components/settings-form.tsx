@@ -154,7 +154,7 @@ export const SettingsForm = ({ initialData }: SettingsFormProps) => {
             Save Changes
           </Button>
         </form>
-      </Form>      <ApiAlert title="NEXT_API_URL" description={`${origin}/api/${initialData.id}`} variant="public" />
+      </Form>      <ApiAlert title="Store API URL" description={`${origin}/api/${initialData.id}`} variant="public" />
     </>
   );
 };

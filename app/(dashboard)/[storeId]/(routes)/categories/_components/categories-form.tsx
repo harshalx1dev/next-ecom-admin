@@ -56,7 +56,7 @@ export const CategoriesForm = ({ initialData, billboards }: CategoriesFormProps)
 
   const title = initialData ? "Edit Category" : "Create Category";
   const description = initialData
-    ? "Change the label or image of the category"
+    ? "Change the name or billboard of the category"
     : "Add a new category";
   const toastMessage = initialData ? "Category updated." : "Category created.";
   const action = initialData ? "Save Changes" : "Create";

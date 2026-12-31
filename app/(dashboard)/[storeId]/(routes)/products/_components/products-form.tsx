@@ -127,7 +127,7 @@ export const ProductsForm = ({
 
   const title = initialData ? "Edit Product" : "Create Product";
   const description = initialData
-    ? "Change the label or image of the product"
+    ? "Change the details or images of the product"
     : "Add a new product";
   const toastMessage = initialData ? "Product updated." : "Product created.";
   const action = initialData ? "Save Changes" : "Create";

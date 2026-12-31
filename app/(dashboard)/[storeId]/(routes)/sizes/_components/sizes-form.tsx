@@ -61,7 +61,7 @@ export const SizesForm = ({ initialData, categories }: SizesFormProps) => {
 
   const title = initialData ? "Edit Size" : "Create Size";
   const description = initialData
-    ? "Change the label or image of the size"
+    ? "Change the name or value of the size"
     : "Add a new size";
   const toastMessage = initialData ? "Size updated." : "Size created.";
   const action = initialData ? "Save Changes" : "Create";
