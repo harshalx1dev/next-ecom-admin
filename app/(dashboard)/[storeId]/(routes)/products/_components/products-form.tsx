@@ -125,6 +125,25 @@ export const ProductsForm = ({
     remove: removeVariant,
   } = useFieldArray({ control: form.control, name: "variants" });
 
+  // Sizes belong to a category, so only that category's are offered. A category with none of its own
+  // falls back to every size, and a saved size stays listed even if it belongs elsewhere.
+  const categoryId = form.watch("categoryId");
+  const fitting = sizes.filter((size) => !size.categoryId || size.categoryId === categoryId);
+  const sizeOptions = (selected: string) =>
+    fitting.length ? sizes.filter((size) => fitting.includes(size) || size.id === selected) : sizes;
+
+  // Sizes picked for the previous category no longer apply.
+  const clearForeignSizes = (nextCategoryId: string) => {
+    const foreign = (id: string) => {
+      const owner = sizes.find((size) => size.id === id)?.categoryId;
+      return Boolean(owner) && owner !== nextCategoryId && sizes.some((size) => size.categoryId === nextCategoryId);
+    };
+    if (foreign(form.getValues("sizeId"))) form.setValue("sizeId", "");
+    form.getValues("variants")?.forEach((variant, index) => {
+      if (foreign(variant.sizeId)) form.setValue(`variants.${index}.sizeId`, "");
+    });
+  };
+
   const title = initialData ? "Edit Product" : "Create Product";
   const description = initialData
     ? "Change the details or images of the product"
@@ -309,7 +328,10 @@ export const ProductsForm = ({
                     <FormLabel>Category</FormLabel>
                     <Select
                       disabled={isPending}
-                      onValueChange={field.onChange}
+                      onValueChange={(value) => {
+                        field.onChange(value);
+                        clearForeignSizes(value);
+                      }}
                       value={field.value}
                       defaultValue={field.value}
                     >
@@ -357,7 +379,7 @@ export const ProductsForm = ({
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
-                        {sizes.map((size) => (
+                        {sizeOptions(field.value).map((size) => (
                           <SelectItem key={size.id} value={size.id}>
                             {size.name}
                           </SelectItem>
@@ -494,7 +516,7 @@ export const ProductsForm = ({
                               </SelectTrigger>
                             </FormControl>
                             <SelectContent>
-                              {sizes.map((size) => (
+                              {sizeOptions(field.value).map((size) => (
                                 <SelectItem key={size.id} value={size.id}>
                                   {size.name}
                                 </SelectItem>
